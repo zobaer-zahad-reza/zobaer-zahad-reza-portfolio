@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZOBAER ZAHAD REZA — Portfolio</title>
+
+  <!-- Google Fonts Cormorant Garamond (Editorial Serif) & Plus Jakarta Sans (Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Theme Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#000000',
+            maroon: '#3D0000',
+            crimson: '#7A0000',
+            blood: '#B80000',
+            vermilion: '#FF0000',
+            ivory: '#F5F2F0',
+            ash: '#8A8282',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html,
+    body {
+      background-color: #000000;
+      color: #F5F2F0;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Hide default cursor */
+    @media (hover: hover) and (pointer: fine) {
+      body.custom-cursor-ready,
+      body.custom-cursor-ready a,
+      body.custom-cursor-ready button,
+      body.custom-cursor-ready input {
+        cursor: none;
+      }
+    }
+
+    /* Masked Reveal Animation */
+    .reveal-mask {
+      overflow: hidden;
+      display: block;
+    }
+
+    .reveal-line {
+      display: block;
+      transform: translateY(115%);
+      opacity: 0;
+      transition:
+        transform 1.15s var(--ease-editorial),
+        opacity 0.9s var(--ease-editorial);
+      will-change: transform, opacity;
+    }
+
+    body.is-loaded .reveal-line {
+      transform: translateY(0%);
+      opacity: 1;
+    }
+
+    /* Subtle Fade-In for secondary metadata */
+    .reveal-fade {
+      opacity: 0;
+      transform: translateY(10px);
+      transition:
+        opacity 0.95s var(--ease-editorial),
+        transform 0.95s var(--ease-editorial);
+      will-change: opacity, transform;
+    }
+
+    body.is-loaded .reveal-fade {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Architectural Hairline Border Draw */
+    .hairline-x {
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 1.2s var(--ease-editorial);
+      will-change: transform;
+    }
+
+    body.is-loaded .hairline-x {
+      transform: scaleX(1);
+    }
+
+    /* Editorial Link Underline Reveal */
+    .editorial-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .editorial-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 100%;
+      height: 1px;
+      background-color: #FF0000;
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.45s var(--ease-editorial);
+    }
+
+    .editorial-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    /* Button Fill Sweep */
+    .btn-sweep {
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .btn-sweep::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-color: #B80000;
+      transform: translateY(101%);
+      transition: transform 0.45s var(--ease-editorial);
+      z-index: -1;
+    }
+
+    .btn-sweep:hover::before {
+      transform: translateY(0%);
+    }
+
+    /* Custom Cursor Styling */
+    #cursor-dot,
+    #cursor-ring {
+      position: fixed;
+      top: 0;
+      left: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0;
+      transition:
+        opacity 0.3s ease,
+        width 0.35s var(--ease-editorial),
+        height 0.35s var(--ease-editorial),
+        border-color 0.35s ease,
+        background-color 0.35s ease;
+      will-change: transform;
+    }
+
+    #cursor-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 9999px;
+      background-color: #FF0000;
+      margin-left: -3px;
+      margin-top: -3px;
+    }
+
+    #cursor-ring {
+      width: 32px;
+      height: 32px;
+      border-radius: 9999px;
+      border: 1px solid #7A0000;
+      margin-left: -16px;
+      margin-top: -16px;
+    }
+
+    #cursor-ring.is-hovering {
+      width: 48px;
+      height: 48px;
+      margin-left: -24px;
+      margin-top: -24px;
+      border-color: #FF0000;
+      background-color: rgba(122, 0, 0, 0.08);
+    }
+
+    /* Subtle Atmospheric Crimson Silk Glow */
+    #ambient-glow {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 680px;
+      height: 680px;
+      margin-left: -340px;
+      margin-top: -340px;
+      border-radius: 9999px;
+      background: radial-gradient(
+        circle,
+        rgba(122, 0, 0, 0.14) 0%,
+        rgba(61, 0, 0, 0.07) 38%,
+        rgba(0, 0, 0, 0) 70%
+      );
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+
+    /* Text Selection */
+    ::selection {
+      background-color: #7A0000;
+      color: #F5F2F0;
+    }
+  </style>
+</head>
+
+<body class="bg-obsidian text-ivory font-sans min-h-screen flex flex-col justify-between overflow-x-hidden relative">
+
+
+  <div id="ambient-glow" aria-hidden="true"></div>
+
+  <svg
+    class="pointer-events-none fixed inset-0 w-full h-full z-10 opacity-[0.04]"
+    aria-hidden="true"
+  >
+    <filter id="editorial-grain">
+      <feTurbulence
+        type="fractalNoise"
+        baseFrequency="0.82"
+        numOctaves="3"
+        stitchTiles="stitch"
+      />
+    </filter>
+    <rect width="100%" height="100%" filter="url(#editorial-grain)" />
+  </svg>
+
+  <!-- Custom Lightweight Desktop Cursor -->
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" aria-hidden="true"></div>
+
+  <!-- TOP HEADER -->
+  <header class="relative z-20 w-full px-6 sm:px-10 md:px-14 pt-6 sm:pt-8">
+    <div class="max-w-[1440px] mx-auto pb-5 sm:pb-6 flex items-center justify-between gap-4">
+      <!-- Monogram Brand Mark -->
+      <a
+        href="#"
+        class="interactive-el magnetic-el inline-flex items-center gap-2.5 group focus:outline-none reveal-fade"
+        style="transition-delay: 0.08s;"
+        aria-label="Zobaer Zahad Reza"
+      >
+        <span class="w-1.5 h-1.5 bg-vermilion inline-block shrink-0"></span>
+        <span class="font-sans text-xs sm:text-[13px] font-medium tracking-[0.28em] text-ivory uppercase">
+          ZZR<sup class="text-[9px] text-ash ml-0.5">®</sup>
+        </span>
+      </a>
+
+      <!-- Quiet Status Label -->
+      <div
+        class="hidden md:flex items-center gap-3 text-[11px] font-normal tracking-[0.3em] text-ash uppercase reveal-fade"
+        style="transition-delay: 0.16s;"
+      >
+        <span>IN PROGRESS</span>
+        <span class="w-5 h-px bg-crimson inline-block"></span>
+        <span class="text-ivory/80">NEW EDITION</span>
+      </div>
+
+      <!-- Live Local Time Indicator -->
+      <div
+        class="text-[11px] sm:text-xs font-normal tracking-[0.2em] text-ash uppercase tabular-nums reveal-fade"
+        style="transition-delay: 0.22s;"
+      >
+        <span id="location-label" class="hidden sm:inline">DHAKA, BD</span>
+        <span class="hidden sm:inline text-crimson mx-2">—</span>
+        <span id="live-clock" class="text-ivory/90">00:00:00</span>
+      </div>
+    </div>
+
+    <div class="max-w-[1440px] mx-auto h-px bg-maroon hairline-x" style="transition-delay: 0.1s;"></div>
+  </header>
+
+  <!-- MAIN EDITORIAL CENTERPIECE -->
+  <main class="relative z-20 flex-grow flex flex-col justify-center w-full px-6 sm:px-10 md:px-14 py-12 sm:py-16">
+    <div class="max-w-[1440px] w-full mx-auto">
+
+      <!-- Eyebrow Label -->
+      <div class="flex items-center gap-4 mb-6 sm:mb-8 reveal-fade" style="transition-delay: 0.25s;">
+        <span class="w-8 sm:w-12 h-px bg-blood inline-block"></span>
+        <span class="text-[10px] sm:text-[11px] font-medium tracking-[0.34em] text-ash uppercase">
+          PORTFOLIO WEBSITE
+        </span>
+      </div>
+
+      <!-- Monumental Name Display (Masked Slide-Up Reveal) -->
+      <h1 class="font-serif font-light uppercase tracking-[-0.02em] leading-[0.92] text-ivory text-[clamp(3.1rem,9.2vw,8.75rem)] mb-8 sm:mb-10 select-none">
+        <span class="reveal-mask">
+          <span class="reveal-line" style="transition-delay: 0.3s;">
+            ZOBAER ZAHAD
+          </span>
+        </span>
+        <span class="reveal-mask">
+          <span class="reveal-line flex items-baseline gap-4 sm:gap-7" style="transition-delay: 0.42s;">
+            <span class="italic font-light text-ivory/95">REZA</span>
+            <span class="hidden sm:inline-block h-px flex-grow max-w-[160px] bg-maroon -translate-y-3"></span>
+            <span class="hidden md:inline-block font-sans text-[11px] font-normal tracking-[0.28em] text-ash not-italic -translate-y-3">
+              EDITION 2026
+            </span>
+          </span>
+        </span>
+      </h1>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end mb-14 sm:mb-16">
+        <!-- Editorial Statement -->
+        <div class="lg:col-span-7 reveal-fade" style="transition-delay: 0.55s;">
+          <p class="font-serif text-2xl sm:text-3xl md:text-[2.1rem] font-light leading-[1.35] text-ivory/90 max-w-2xl">
+            Currently refining a new digital space.
+            <span class="block mt-1">
+              Quietly crafted,
+              <em class="italic text-vermilion font-normal">launching soon.</em>
+            </span>
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 w-full reveal-fade" style="transition-delay: 0.65s;">
+          <div class="flex items-baseline justify-between mb-3">
+            <span
+              id="phase-label"
+              class="text-[10px] sm:text-[11px] font-medium tracking-[0.26em] text-ash uppercase"
+            >
+              03 / FINAL POLISH
+            </span>
+            <div class="font-sans text-xs sm:text-sm font-medium tracking-[0.12em] text-ivory tabular-nums">
+              <span id="progress-value">0</span><span class="text-vermilion ml-0.5">%</span>
+            </div>
+          </div>
+
+          <div class="w-full h-px bg-maroon relative overflow-hidden">
+            <div
+              id="progress-fill"
+              class="absolute left-0 top-0 h-full bg-gradient-to-r from-blood to-vermilion transition-all duration-[1800ms]"
+              style="width: 0%; transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);"
+            ></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE EDITORIAL CONTACT / NOTIFY STRIP -->
+      <div
+        class="pt-8 sm:pt-10 border-t border-maroon/70 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-end reveal-fade"
+        style="transition-delay: 0.75s;"
+      >
+        <!-- Minimalist "GET NOTIFIED" Frameless Form -->
+        <!-- <div class="lg:col-span-7">
+          <label
+            for="notify-email"
+            class="block text-[10px] font-medium tracking-[0.3em] text-ash uppercase mb-3"
+          >
+            GET NOTIFIED
+          </label>
+
+          <form id="notify-form" novalidate class="flex flex-col sm:flex-row sm:items-end gap-4 sm:gap-6 max-w-xl">
+            <div class="flex-grow relative">
+              <input
+                id="notify-email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="Enter your email address"
+                class="interactive-el w-full bg-transparent border-b border-maroon focus:border-vermilion py-2.5 text-sm text-ivory placeholder:text-ash/60 focus:outline-none transition-colors duration-300 rounded-none"
+              />
+              <p id="form-feedback" class="text-[11px] tracking-[0.08em] mt-2 min-h-[16px] text-ash transition-colors duration-300"></p>
+            </div>
+
+            <button
+              type="submit"
+              id="notify-submit"
+              class="interactive-el magnetic-el btn-sweep self-start sm:self-auto sm:mb-[24px] px-6 py-2.5 border border-crimson hover:border-vermilion text-[11px] font-medium tracking-[0.26em] uppercase text-ivory transition-colors duration-300 shrink-0"
+            >
+              NOTIFY ME <span class="ml-1.5 text-vermilion group-hover:text-ivory">→</span>
+            </button>
+          </form>
+        </div> -->
+
+        <!-- Direct Contact Action with Copy Micro-Interaction -->
+        <div class="lg:col-span-5 lg:text-right flex flex-col lg:items-end justify-end sm:pb-[24px]">
+          <span class="block text-[10px] font-medium tracking-[0.3em] text-ash uppercase mb-2.5">
+            DIRECT INQUIRIES
+          </span>
+          <button
+            id="copy-email-btn"
+            type="button"
+            class="interactive-el group inline-flex items-baseline gap-3 text-left focus:outline-none"
+          >
+            <span
+              id="contact-email-display"
+              class="font-serif text-xl sm:text-2xl font-light text-ivory group-hover:text-ivory/80 transition-colors border-b border-transparent group-hover:border-crimson pb-0.5"
+            >
+              zobaerzahad@gmail.com
+            </span>
+            <span
+              id="copy-status"
+              class="font-sans text-[10px] font-medium tracking-[0.26em] uppercase text-ash group-hover:text-ivory transition-colors duration-300"
+            >
+              COPY
+            </span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="relative z-20 w-full px-6 sm:px-10 md:px-14 pb-6 sm:pb-8">
+    <div class="max-w-[1440px] mx-auto h-px bg-maroon hairline-x mb-5 sm:mb-6" style="transition-delay: 0.2s;"></div>
+
+    <div
+      class="max-w-[1440px] mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 reveal-fade"
+      style="transition-delay: 0.85s;"
+    >
+      <p class="text-[10px] sm:text-[11px] font-normal tracking-[0.24em] text-ash uppercase">
+        &copy; <span id="footer-year">2026</span> ZOBAER ZAHAD REZA
+      </p>
+
+      <nav aria-label="Social Profiles" class="flex flex-wrap items-center gap-6 sm:gap-8">
+        <a
+          id="link-linkedin"
+          href="https://www.linkedin.com/in/md-zobaer-zahad-reza-4685bb21a/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="interactive-el magnetic-el editorial-link text-[10px] sm:text-[11px] font-medium tracking-[0.24em] text-ash hover:text-ivory uppercase transition-colors duration-300"
+        >
+          LINKEDIN
+        </a>
+        <a
+          id="link-github"
+          href="https://github.com/zobaer-zahad-reza"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="interactive-el magnetic-el editorial-link text-[10px] sm:text-[11px] font-medium tracking-[0.24em] text-ash hover:text-ivory uppercase transition-colors duration-300"
+        >
+          GITHUB
+        </a>
+        <a
+          id="link-instagram"
+          href="https://www.instagram.com/zobaerzahadreza/"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="interactive-el magnetic-el editorial-link text-[10px] sm:text-[11px] font-medium tracking-[0.24em] text-ash hover:text-ivory uppercase transition-colors duration-300"
+        >
+          INSTAGRAM
+        </a>
+        <a
+          id="link-behance"
+          href="https://behance.net"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="interactive-el magnetic-el editorial-link text-[10px] sm:text-[11px] font-medium tracking-[0.24em] text-ash hover:text-ivory uppercase transition-colors duration-300"
+        >
+          BEHANCE
+        </a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- VANILLA JAVASCRIPT -->
+  <script>
+
+    const CONFIG = {
+      email: 'hello@zobaerzahadreza.com',
+      progressPercent: 82,
+      phaseText: '03 / FINAL POLISH',
+      cityLabel: 'DHAKA, BD',
+      timeZone: 'Asia/Dhaka',
+      socials: {
+        linkedin: 'https://linkedin.com',
+        github: 'https://github.com',
+        instagram: 'https://instagram.com',
+        behance: 'https://behance.net',
+      },
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Hydrate Configurable Content
+      const emailDisplay = document.getElementById('contact-email-display');
+      const phaseLabel = document.getElementById('phase-label');
+      const locationLabel = document.getElementById('location-label');
+      const footerYear = document.getElementById('footer-year');
+
+      if (emailDisplay) emailDisplay.textContent = CONFIG.email;
+      if (phaseLabel) phaseLabel.textContent = CONFIG.phaseText;
+      if (locationLabel) locationLabel.textContent = CONFIG.cityLabel;
+      if (footerYear) footerYear.textContent = new Date().getFullYear();
+
+      document.getElementById('link-linkedin').href = CONFIG.socials.linkedin;
+      document.getElementById('link-github').href = CONFIG.socials.github;
+      document.getElementById('link-instagram').href = CONFIG.socials.instagram;
+      document.getElementById('link-behance').href = CONFIG.socials.behance;
+
+      // Trigger Staggered Editorial Entrance Animations
+      requestAnimationFrame(() => {
+        document.body.classList.add('is-loaded');
+      });
+
+      // Minimalist Progress Line & Smooth Tabular Count-Up
+      const progressFill = document.getElementById('progress-fill');
+      const progressValue = document.getElementById('progress-value');
+      const targetPercent = Math.min(100, Math.max(0, CONFIG.progressPercent));
+
+      setTimeout(() => {
+        if (progressFill) progressFill.style.width = `${targetPercent}%`;
+        const duration = 1700;
+        const start = performance.now();
+
+        function step(now) {
+          const t = Math.min((now - start) / duration, 1);
+          const eased = 1 - Math.pow(1 - t, 4);
+          if (progressValue) {
+            progressValue.textContent = Math.round(eased * targetPercent);
+          }
+          if (t < 1) requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      }, 480);
+
+      // Live Local Clock (Dhaka, BD by default)
+      const clockEl = document.getElementById('live-clock');
+      function updateClock() {
+        try {
+          const formatter = new Intl.DateTimeFormat('en-GB', {
+            timeZone: CONFIG.timeZone,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false,
+          });
+          if (clockEl) clockEl.textContent = formatter.format(new Date());
+        } catch {
+          const now = new Date();
+          if (clockEl) clockEl.textContent = now.toTimeString().slice(0, 8);
+        }
+      }
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      // Minimalist Inline "GET NOTIFIED" Form Handling
+      const notifyForm = document.getElementById('notify-form');
+      const emailInput = document.getElementById('notify-email');
+      const formFeedback = document.getElementById('form-feedback');
+
+      if (notifyForm) {
+        notifyForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const value = emailInput.value.trim();
+          const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
+          if (!isValid) {
+            formFeedback.textContent = 'Please enter a valid email address.';
+            formFeedback.classList.remove('text-ash', 'text-ivory');
+            formFeedback.classList.add('text-vermilion');
+            emailInput.focus();
+            return;
+          }
+
+          emailInput.value = '';
+          formFeedback.textContent = 'Noted. You will be notified upon launch.';
+          formFeedback.classList.remove('text-vermilion', 'text-ash');
+          formFeedback.classList.add('text-ivory');
+
+          setTimeout(() => {
+            formFeedback.textContent = '';
+          }, 5000);
+        });
+      }
+
+      // Direct Email Copy Micro-Interaction (iFrame-safe)
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyStatus = document.getElementById('copy-status');
+      let copyTimer = null;
+
+      if (copyBtn) {
+        copyBtn.addEventListener('click', () => {
+          try {
+            const temp = document.createElement('textarea');
+            temp.value = CONFIG.email;
+            temp.style.position = 'fixed';
+            temp.style.opacity = '0';
+            document.body.appendChild(temp);
+            temp.select();
+            document.execCommand('copy');
+            document.body.removeChild(temp);
+
+            clearTimeout(copyTimer);
+            copyStatus.textContent = 'COPIED';
+            copyStatus.classList.remove('text-ash');
+            copyStatus.classList.add('text-vermilion');
+
+            copyTimer = setTimeout(() => {
+              copyStatus.textContent = 'COPY';
+              copyStatus.classList.remove('text-vermilion');
+              copyStatus.classList.add('text-ash');
+            }, 2200);
+          } catch (err) {
+            console.error('Copy failed:', err);
+          }
+        });
+      }
+
+      // Desktop-Only Custom Cursor, Ambient Crimson Glow & Magnetic Pull
+      const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      if (isFinePointer) {
+        const dot = document.getElementById('cursor-dot');
+        const ring = document.getElementById('cursor-ring');
+        const glow = document.getElementById('ambient-glow');
+
+        let mouseX = window.innerWidth / 2;
+        let mouseY = window.innerHeight / 2;
+        let ringX = mouseX;
+        let ringY = mouseY;
+        let glowX = mouseX;
+        let glowY = mouseY;
+        let cursorVisible = false;
+
+        window.addEventListener('mousemove', (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+
+          if (!cursorVisible) {
+            cursorVisible = true;
+            document.body.classList.add('custom-cursor-ready');
+            dot.style.opacity = '1';
+            ring.style.opacity = '1';
+          }
+
+          dot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+        });
+
+        document.addEventListener('mouseleave', () => {
+          cursorVisible = false;
+          dot.style.opacity = '0';
+          ring.style.opacity = '0';
+        });
+
+        // Smooth Lerp Loop for Ring & Atmospheric Glow
+        function animateCursor() {
+          ringX += (mouseX - ringX) * 0.16;
+          ringY += (mouseY - ringY) * 0.16;
+          ring.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
+
+          glowX += (mouseX - glowX) * 0.05;
+          glowY += (mouseY - glowY) * 0.05;
+          glow.style.transform = `translate3d(${glowX}px, ${glowY}px, 0)`;
+
+          requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Hover Expansion on Interactive Elements
+        const interactiveEls = document.querySelectorAll('.interactive-el');
+        interactiveEls.forEach((el) => {
+          el.addEventListener('mouseenter', () => ring.classList.add('is-hovering'));
+          el.addEventListener('mouseleave', () => ring.classList.remove('is-hovering'));
+        });
+
+        // Subtle Magnetic Pull on Links & Buttons
+        const magneticEls = document.querySelectorAll('.magnetic-el');
+        magneticEls.forEach((el) => {
+          el.addEventListener('mousemove', (e) => {
+            const rect = el.getBoundingClientRect();
+            const relX = e.clientX - rect.left - rect.width / 2;
+            const relY = e.clientY - rect.top - rect.height / 2;
+            el.style.transform = `translate3d(${relX * 0.18}px, ${relY * 0.18}px, 0)`;
+          });
+
+          el.addEventListener('mouseleave', () => {
+            el.style.transform = 'translate3d(0px, 0px, 0)';
+            el.style.transition = 'transform 0.45s cubic-bezier(0.16, 1, 0.3, 1)';
+            setTimeout(() => {
+              el.style.transition = '';
+            }, 450);
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>
