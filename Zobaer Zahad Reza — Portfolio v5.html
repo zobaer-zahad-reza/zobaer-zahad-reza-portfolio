@@ -1,0 +1,2779 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Zobaer Zahad Reza — Developer & Visa Executive</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+      defer
+    ></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              display: ['"Bricolage Grotesque"', "system-ui", "sans-serif"],
+              sans: ['"DM Sans"', "system-ui", "sans-serif"],
+              mono: ['"JetBrains Mono"', "monospace"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --bg: #eef0f6;
+        --card: #fff;
+        --ink: #0b0d1a;
+        --mute: #5b607a;
+        --brand: #2f3bff;
+        --pop: #d4ff3a;
+        --line: rgba(11, 13, 26, 0.1);
+        --o: #ff692e;
+        --b: #0b3d91;
+        --e: cubic-bezier(0.16, 1, 0.3, 1);
+        box-sizing: border-box;
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0a0c18;
+          --card: #12152a;
+          --ink: #eef0f6;
+          --mute: #9aa0bd;
+          --brand: #7b86ff;
+          --line: rgba(238, 240, 246, 0.12);
+        }
+      }
+      :root[data-theme="dark"] {
+        --bg: #0a0c18;
+        --card: #12152a;
+        --ink: #eef0f6;
+        --mute: #9aa0bd;
+        --brand: #7b86ff;
+        --line: rgba(238, 240, 246, 0.12);
+      }
+      html {
+        scroll-behavior: smooth;
+        scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 90px);
+      }
+      html,
+      body {
+        background: var(--bg);
+        color: var(--ink);
+        margin: 0;
+        -webkit-font-smoothing: antialiased;
+        overflow-x: clip;
+      }
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        background: var(--bg);
+        z-index: 70;
+      }
+      ::selection {
+        background: var(--pop);
+        color: #0b0d1a;
+      }
+      :focus-visible {
+        outline: 2px solid var(--brand);
+        outline-offset: 3px;
+      }
+
+      /* Hide default cursor on desktop where custom reticle is active */
+      @media (hover: hover) and (pointer: fine) {
+        body,
+        a,
+        button,
+        input,
+        select,
+        textarea {
+          cursor: none !important;
+        }
+      }
+
+      /* ===== CUSTOM BRACKET RETICLE CURSOR ===== */
+      #cursor-dot {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 6px;
+        height: 6px;
+        background: var(--ink);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+        transition:
+          opacity 0.2s ease,
+          transform 0.2s var(--e),
+          background-color 0.2s;
+        will-change: transform;
+      }
+      #cursor-box {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 32px;
+        height: 32px;
+        pointer-events: none;
+        z-index: 9998;
+        transform: translate(-50%, -50%);
+        transition:
+          width 0.32s var(--e),
+          height 0.32s var(--e),
+          border-color 0.2s,
+          opacity 0.2s;
+        will-change: transform, width, height;
+      }
+      #cursor-box i {
+        position: absolute;
+        width: 9px;
+        height: 9px;
+        border-color: var(--ink);
+        border-style: solid;
+        transition: border-color 0.25s ease;
+      }
+      #cursor-box i:nth-child(1) {
+        top: 0;
+        left: 0;
+        border-width: 2px 0 0 2px;
+      }
+      #cursor-box i:nth-child(2) {
+        top: 0;
+        right: 0;
+        border-width: 2px 2px 0 0;
+      }
+      #cursor-box i:nth-child(3) {
+        bottom: 0;
+        left: 0;
+        border-width: 0 0 2px 2px;
+      }
+      #cursor-box i:nth-child(4) {
+        bottom: 0;
+        right: 0;
+        border-width: 0 2px 2px 0;
+      }
+      #cursor-box.hovering i {
+        border-color: var(--brand);
+      }
+      #cursor-dot.hovering {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.3);
+      }
+      @media (hover: none), (pointer: coarse) {
+        #cursor-dot,
+        #cursor-box {
+          display: none !important;
+        }
+      }
+
+      /* ===== MORPHING NAVBAR ===== */
+      #hdr {
+        position: fixed;
+        left: 0;
+        right: 0;
+        z-index: 65;
+        top: calc(env(safe-area-inset-top, 0px) + 14px);
+        display: flex;
+        justify-content: center;
+        pointer-events: none;
+        padding: 0 12px;
+      }
+      #nav-shell {
+        pointer-events: auto;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 58px;
+        width: min(1160px, 100%);
+        padding: 0 12px;
+        border-radius: 18px;
+        background: color-mix(in srgb, var(--card) 86%, transparent);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid var(--line);
+        box-shadow: 0 12px 36px -14px rgba(11, 13, 26, 0.18);
+        transition:
+          width 0.55s var(--e),
+          padding 0.55s var(--e),
+          border-radius 0.55s var(--e),
+          background 0.35s,
+          box-shadow 0.4s var(--e);
+        overflow: hidden;
+        position: relative;
+      }
+      #nav-shell .nav-part {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        transition:
+          opacity 0.28s ease,
+          transform 0.4s var(--e),
+          max-width 0.45s var(--e);
+        white-space: nowrap;
+      }
+      #nav-shell .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        font-size: 1.05rem;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        transition: transform 0.45s var(--e);
+        white-space: nowrap;
+      }
+      #nav-shell .nav-logo .logo-text {
+        transition:
+          opacity 0.25s ease,
+          max-width 0.4s var(--e),
+          margin 0.4s var(--e);
+        overflow: hidden;
+        display: inline-block;
+        max-width: 120px;
+      }
+      #nav-shell.compact {
+        width: 64px !important;
+        padding: 0 !important;
+        border-radius: 16px;
+        justify-content: center;
+        box-shadow: 0 16px 40px -10px rgba(11, 13, 26, 0.28);
+      }
+      #nav-shell.compact .nav-part {
+        opacity: 0;
+        pointer-events: none;
+        transform: scale(0.85);
+      }
+      #nav-shell.compact .nav-logo .logo-text {
+        opacity: 0;
+        max-width: 0;
+        margin: 0;
+      }
+      .nav-link {
+        font-size: 0.78rem;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--mute);
+        padding: 8px 12px;
+        border-radius: 10px;
+        transition: color 0.25s ease;
+      }
+      .nav-link:hover {
+        color: var(--ink);
+      }
+      .menu-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--line);
+        background: color-mix(in srgb, var(--bg) 55%, transparent);
+        font-size: 0.8rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        transition:
+          border-color 0.25s,
+          background 0.25s,
+          transform 0.25s var(--e);
+      }
+      .menu-btn:hover {
+        border-color: var(--brand);
+        transform: translateY(-1px);
+      }
+      .hb-lines {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+        width: 22px;
+      }
+      .hb-lines i {
+        display: block;
+        height: 1.8px;
+        width: 100%;
+        background: var(--ink);
+        border-radius: 2px;
+        transition: transform 0.35s var(--e);
+      }
+
+      /* ===== SLIDE-OUT DRAWER MENU ===== */
+      #drawer-bg {
+        position: fixed;
+        inset: 0;
+        z-index: 85;
+        background: rgba(6, 8, 16, 0.48);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.4s var(--e);
+      }
+      #drawer-bg.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      #drawer {
+        position: fixed;
+        top: 12px;
+        right: 12px;
+        bottom: 12px;
+        z-index: 90;
+        width: min(440px, calc(100vw - 24px));
+        background: var(--card);
+        color: var(--ink);
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        padding: 28px 30px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transform: translateX(calc(100% + 28px));
+        transition: transform 0.55s var(--e);
+        box-shadow: -24px 0 80px -20px rgba(0, 0, 0, 0.4);
+        overflow-y: auto;
+      }
+      #drawer.open {
+        transform: translateX(0);
+      }
+      .drawer-link {
+        display: block;
+        padding: 10px 16px;
+        border-radius: 10px;
+        font-family: "Bricolage Grotesque", sans-serif;
+        font-size: clamp(1.7rem, 4vw, 2.2rem);
+        font-weight: 500;
+        line-height: 1.25;
+        color: var(--ink);
+        opacity: 0;
+        transform: translateX(28px);
+        transition:
+          background 0.25s ease,
+          color 0.25s ease,
+          transform 0.45s var(--e),
+          opacity 0.45s var(--e);
+      }
+      #drawer.open .drawer-link {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .drawer-link:hover,
+      .drawer-link.active {
+        background: var(--pop);
+        color: #0b0d1a;
+      }
+
+      /* ===== CORE COMPONENTS ===== */
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        transition:
+          transform 0.5s var(--e),
+          box-shadow 0.5s var(--e);
+      }
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 24px 50px -24px var(--brand);
+      }
+      .mut {
+        color: var(--mute);
+      }
+      .ic {
+        width: 1.5rem;
+        height: 1.5rem;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        flex: none;
+      }
+      .chip {
+        display: grid;
+        place-items: center;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 1rem;
+        background: var(--pop);
+        color: #0b0d1a;
+        flex: none;
+      }
+      .card:hover .chip .ic,
+      .hv:hover .ic {
+        animation: wig 0.7s;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.9rem 1.5rem;
+        border-radius: 99px;
+        font-weight: 500;
+        transition: transform 0.3s var(--e);
+      }
+      .btn:hover {
+        transform: translateY(-3px);
+      }
+      .btn .ic {
+        width: 1.1rem;
+        height: 1.1rem;
+      }
+      .rv {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.9s var(--e),
+          transform 0.9s var(--e);
+      }
+      .rv.in {
+        opacity: 1;
+        transform: none;
+      }
+      .float {
+        animation: fl 5s ease-in-out infinite;
+      }
+      .spin {
+        animation: sp 14s linear infinite;
+      }
+      .beat {
+        animation: bt 1.6s ease-in-out infinite;
+      }
+      .fly {
+        animation: fy 3s ease-in-out infinite;
+      }
+      .bar {
+        height: 0.5rem;
+        border-radius: 9px;
+        background: var(--line);
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        width: 0;
+        border-radius: 9px;
+        background: linear-gradient(90deg, var(--brand), var(--pop));
+        transition: width 1.4s var(--e);
+      }
+      .tl {
+        position: relative;
+        border-left: 2px dashed var(--line);
+        margin-left: 1rem;
+      }
+      .tl li {
+        position: relative;
+        padding: 0 0 2.2rem 2.2rem;
+      }
+      .tl .dt {
+        position: absolute;
+        left: -1.2rem;
+        top: 0;
+        width: 2.2rem;
+        height: 2.2rem;
+        border-radius: 99px;
+        background: var(--brand);
+        color: #fff;
+        display: grid;
+        place-items: center;
+      }
+      .tl .dt .ic {
+        width: 1.05rem;
+        height: 1.05rem;
+      }
+      #pb {
+        position: fixed;
+        left: 0;
+        height: 3px;
+        background: linear-gradient(90deg, var(--o), var(--pop), var(--b));
+        z-index: 80;
+        width: 0;
+        top: env(safe-area-inset-top, 0px);
+      }
+      #toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+        transform: translate(-50%, 30px);
+        opacity: 0;
+        z-index: 95;
+        transition: all 0.4s var(--e);
+        background: var(--ink);
+        color: var(--bg);
+        padding: 0.8rem 1.3rem;
+        border-radius: 99px;
+        font-size: 0.9rem;
+        pointer-events: none;
+      }
+      #toast.on {
+        opacity: 1;
+        transform: translate(-50%, 0);
+      }
+
+      /* ===== STARTEDGE WORLD (Overlap Fixed) ===== */
+      .se {
+        background:
+          radial-gradient(
+            circle at 80% 0,
+            rgba(255, 107, 44, 0.22),
+            transparent 55%
+          ),
+          #120c09;
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      .se::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: radial-gradient(
+          rgba(255, 107, 44, 0.16) 1px,
+          transparent 1px
+        );
+        background-size: 26px 26px;
+        pointer-events: none;
+      }
+      .se > * {
+        position: relative;
+        z-index: 1;
+      }
+      .se .o {
+        color: var(--o);
+      }
+      .se .sc {
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1.5rem;
+        transition:
+          transform 0.4s var(--e),
+          border-color 0.3s;
+      }
+      .se .sc:hover {
+        transform: translateY(-6px);
+        border-color: var(--o);
+      }
+      .se .chip {
+        background: var(--o);
+        color: #fff;
+      }
+      .win {
+        background: #1c120c;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 1.2rem;
+        overflow: hidden;
+        box-shadow: 0 30px 80px -30px var(--o);
+      }
+      .win pre {
+        margin: 0;
+        padding: 1.2rem;
+        font:
+          400 0.85rem/1.7 "JetBrains Mono",
+          monospace;
+        min-height: 17rem;
+        white-space: pre-wrap;
+        color: #ffe7da;
+      }
+      .k {
+        color: #ff8a57;
+      }
+      .s {
+        color: #9be28b;
+      }
+      .gl {
+        position: absolute;
+        font:
+          500 2rem "JetBrains Mono",
+          monospace;
+        color: rgba(255, 107, 44, 0.32);
+        animation: fl 6s ease-in-out infinite;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* Orbit Ring Fixed: stays cleanly inside its 300/340px box without clipping */
+      .orb {
+        position: relative;
+        width: 300px;
+        height: 300px;
+        margin: 2rem auto;
+        flex: none;
+      }
+      @media (min-width: 640px) {
+        .orb {
+          width: 340px;
+          height: 340px;
+        }
+      }
+      .orb .ring {
+        position: absolute;
+        inset: 24px;
+        border: 1px dashed rgba(255, 255, 255, 0.24);
+        border-radius: 99px;
+      }
+      .orb .ring > div {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 3.2rem;
+        height: 3.2rem;
+        margin: -1.6rem 0 0 -1.6rem;
+        transform: rotate(var(--a)) translateX(126px);
+      }
+      @media (min-width: 640px) {
+        .orb .ring > div {
+          transform: rotate(var(--a)) translateX(146px);
+        }
+      }
+      .orb .rot {
+        position: absolute;
+        inset: 0;
+        animation: sp 28s linear infinite;
+      }
+      .orb .cc {
+        rotate: calc(var(--a) * -1);
+        animation: sp 28s linear infinite reverse;
+        width: 3.2rem;
+        height: 3.2rem;
+        display: grid;
+        place-items: center;
+        background: #fff;
+        color: #120c09;
+        border-radius: 1rem;
+        box-shadow: 0 10px 26px -6px rgba(255, 105, 46, 0.55);
+      }
+      .orb .core {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: 100px;
+        height: 100px;
+        margin: -50px 0 0 -50px;
+        border-radius: 99px;
+        background: var(--o);
+        display: grid;
+        place-items: center;
+        animation: bt 2.4s infinite;
+        box-shadow: 0 0 60px var(--o);
+        z-index: 2;
+      }
+
+      /* ===== SAFARIA WORLD ===== */
+      .sf {
+        background: linear-gradient(#cfe8ff, #eaf5ff 70%, #fff);
+        color: #0a2a5e;
+        position: relative;
+        overflow: hidden;
+      }
+      .sf > * {
+        position: relative;
+      }
+      .cl {
+        position: absolute;
+        opacity: 0.9;
+        animation: dr linear infinite;
+        pointer-events: none;
+      }
+      .cl svg {
+        width: 100%;
+      }
+      .pl {
+        position: absolute;
+        left: 0;
+        top: 0;
+        animation: cross 14s linear infinite;
+        color: #0b3d91;
+      }
+      .pl .ic {
+        width: 2.4rem;
+        height: 2.4rem;
+        transform: rotate(45deg);
+        fill: #0b3d91;
+      }
+      .sf .chip {
+        background: #1fa3ff;
+        color: #fff;
+      }
+      .sf .sc {
+        background: #fff;
+        border: 1px solid #cfe3fb;
+        border-radius: 1.5rem;
+        box-shadow: 0 20px 40px -28px #0b3d91;
+        transition: transform 0.4s var(--e);
+      }
+      .sf .sc:hover {
+        transform: translateY(-6px);
+      }
+      .stp {
+        width: 4.2rem;
+        height: 4.2rem;
+        border-radius: 99px;
+        display: grid;
+        place-items: center;
+        background: #fff;
+        border: 2px dashed #1fa3ff;
+        color: #0b3d91;
+        transform: scale(0) rotate(-40deg);
+      }
+      .in .stp {
+        animation: stamp 0.7s var(--e) forwards;
+      }
+      .rt {
+        position: absolute;
+        left: 5%;
+        right: 5%;
+        top: 2.1rem;
+        border-top: 2px dashed #7db8f0;
+      }
+      .rt i {
+        position: absolute;
+        left: 0;
+        top: -2px;
+        height: 2px;
+        width: 0;
+        background: #0b3d91;
+        transition: width 3.2s 0.3s var(--e);
+      }
+      .rt b {
+        position: absolute;
+        left: 0;
+        top: -14px;
+        color: #0b3d91;
+        transition: left 3.2s 0.3s var(--e);
+      }
+      .in .rt i {
+        width: 100%;
+      }
+      .in .rt b {
+        left: calc(100% - 1.6rem);
+      }
+      .rt b .ic {
+        transform: rotate(45deg);
+        fill: #0b3d91;
+      }
+      .dk {
+        background: radial-gradient(circle at 20% 0, #1456c4, #0a2a5e 60%);
+        color: #fff;
+        position: relative;
+        overflow: hidden;
+      }
+      .tk {
+        background: #fff;
+        color: #0a2a5e;
+        border-radius: 1.2rem;
+        position: relative;
+        display: flex;
+        transition: transform 0.4s var(--e);
+      }
+      .tk:hover {
+        transform: rotate(-2deg) translateY(-6px);
+      }
+      .tk::before,
+      .tk::after {
+        content: "";
+        position: absolute;
+        left: 68%;
+        width: 18px;
+        height: 18px;
+        border-radius: 99px;
+        background: #0a2a5e;
+      }
+      .tk::before {
+        top: -9px;
+      }
+      .tk::after {
+        bottom: -9px;
+      }
+      .tk .st {
+        position: absolute;
+        right: 1rem;
+        top: 0.8rem;
+        border: 2px solid #1fa3ff;
+        color: #1fa3ff;
+        border-radius: 0.4rem;
+        padding: 0.1rem 0.45rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        rotate: -10deg;
+        opacity: 0;
+        transform: scale(2);
+        transition: all 0.4s var(--e);
+      }
+      .tk:hover .st,
+      .in .tk .st {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ===== STACKED COMPANIES (Clean Isolation) ===== */
+      #cos {
+        background: #000;
+        position: relative;
+      }
+      .co {
+        position: sticky;
+        z-index: 1;
+        overflow: clip;
+        transform-origin: 50% 100%;
+        will-change: transform;
+      }
+      .co:nth-child(2) {
+        z-index: 2;
+      }
+      .co:nth-child(3) {
+        z-index: 3;
+      }
+      .co + .co {
+        border-radius: 2.4rem 2.4rem 0 0;
+        box-shadow: 0 -40px 80px -20px rgba(0, 0, 0, 0.55);
+      }
+      .co:last-child {
+        position: relative;
+      }
+      .dim {
+        position: absolute;
+        inset: 0;
+        background: #000;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 40;
+      }
+      .dl {
+        background:
+          radial-gradient(
+            circle at 15% 0,
+            rgba(61, 220, 151, 0.22),
+            transparent 50%
+          ),
+          #06201a;
+        color: #e6fff4;
+        position: relative;
+        overflow: hidden;
+      }
+      .dl > * {
+        position: relative;
+      }
+      .dl .chip {
+        background: #3ddc97;
+        color: #06201a;
+      }
+      .dl .sc {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(61, 220, 151, 0.25);
+        border-radius: 1.5rem;
+        transition:
+          transform 0.4s var(--e),
+          border-color 0.3s;
+      }
+      .dl .sc:hover {
+        transform: translateY(-6px);
+        border-color: #3ddc97;
+      }
+      .net {
+        position: absolute;
+        right: 0;
+        top: 0;
+        width: 62%;
+        height: 100%;
+        opacity: 0.8;
+      }
+      .net line {
+        stroke: #3ddc97;
+        stroke-width: 1.5;
+        stroke-dasharray: 5 7;
+        animation: flow 1.6s linear infinite;
+        opacity: 0.5;
+      }
+      .net circle {
+        fill: #3ddc97;
+        transform-box: fill-box;
+        transform-origin: center;
+        animation: bt 2.6s ease-in-out infinite;
+      }
+      #chap {
+        position: fixed;
+        left: 1rem;
+        bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+        z-index: 60;
+        opacity: 0;
+        transform: translateY(14px);
+        transition: all 0.45s var(--e);
+        pointer-events: none;
+      }
+      #chap.on {
+        opacity: 1;
+        transform: none;
+      }
+
+      /* ===== LIFE TIMELINE ===== */
+      .lt {
+        position: relative;
+        --p: 0;
+      }
+      .lt::before,
+      .lt::after {
+        content: "";
+        position: absolute;
+        left: 1.5rem;
+        top: 0;
+        bottom: 0;
+        width: 3px;
+        margin-left: -1.5px;
+        border-radius: 9px;
+      }
+      .lt::before {
+        background: var(--line);
+      }
+      .lt::after {
+        background: linear-gradient(var(--o), var(--b), #3ddc97);
+        transform-origin: top;
+        transform: scaleY(var(--p));
+      }
+      .lt li {
+        position: relative;
+        padding: 0 0 3rem 4.5rem;
+      }
+      .lt .nd {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 3rem;
+        height: 3rem;
+        border-radius: 99px;
+        display: grid;
+        place-items: center;
+        background: var(--card);
+        border: 2px solid var(--line);
+        color: var(--mute);
+        transition:
+          background 0.5s,
+          color 0.5s,
+          border-color 0.5s;
+      }
+      .lt li.in .nd {
+        background: var(--c);
+        border-color: var(--c);
+        color: #fff;
+        animation: pop 0.8s var(--e);
+      }
+      @media (min-width: 768px) {
+        .lt::before,
+        .lt::after {
+          left: 50%;
+        }
+        .lt li {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          padding: 0 0 4rem;
+        }
+        .lt .nd {
+          left: 50%;
+          margin-left: -1.5rem;
+        }
+        .lt li > .lc {
+          grid-column: 1;
+          padding-right: 4rem;
+          text-align: right;
+        }
+        .lt li:nth-child(even) > .lc {
+          grid-column: 2;
+          padding-right: 0;
+          padding-left: 4rem;
+          text-align: left;
+        }
+      }
+      @keyframes flow {
+        to {
+          stroke-dashoffset: -24;
+        }
+      }
+      @keyframes pop {
+        40% {
+          transform: scale(1.35) rotate(-8deg);
+        }
+      }
+      .mag {
+        perspective: 900px;
+      }
+      .mag > div {
+        transform: rotateY(-22deg) rotateX(4deg);
+        transition: transform 0.8s var(--e);
+        transform-style: preserve-3d;
+        box-shadow: -18px 24px 40px -14px rgba(0, 0, 0, 0.5);
+      }
+      .mag:hover > div {
+        transform: rotateY(-4deg) rotateX(0) scale(1.04);
+      }
+      @keyframes fl {
+        50% {
+          transform: translateY(-12px);
+        }
+      }
+      @keyframes sp {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes bt {
+        50% {
+          transform: scale(1.1);
+        }
+      }
+      @keyframes fy {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0);
+        }
+        50% {
+          transform: translate(5px, -5px) rotate(-6deg);
+        }
+      }
+      @keyframes wig {
+        25% {
+          transform: rotate(-14deg) scale(1.15);
+        }
+        60% {
+          transform: rotate(10deg) scale(1.15);
+        }
+      }
+      @keyframes dr {
+        from {
+          transform: translateX(-30vw);
+        }
+        to {
+          transform: translateX(130vw);
+        }
+      }
+      @keyframes cross {
+        0% {
+          transform: translate(-10vw, 60px);
+        }
+        50% {
+          transform: translate(50vw, 10px);
+        }
+        100% {
+          transform: translate(110vw, -50px);
+        }
+      }
+      @keyframes stamp {
+        60% {
+          transform: scale(1.2) rotate(6deg);
+        }
+        to {
+          transform: scale(1) rotate(-6deg);
+        }
+      }
+      @keyframes cur {
+        50% {
+          opacity: 0;
+        }
+      }
+      @keyframes pr {
+        to {
+          transform: scale(2.6);
+          opacity: 0;
+        }
+      }
+      .dotp {
+        position: relative;
+      }
+      .dotp::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 99px;
+        background: #22c55e;
+        animation: pr 1.8s infinite;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation: none !important;
+          transition-duration: 0.01ms !important;
+        }
+        .rv {
+          opacity: 1;
+          transform: none;
+        }
+        .bar i {
+          width: var(--w) !important;
+        }
+        .stp {
+          transform: rotate(-6deg);
+        }
+        html {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+  </head>
+  <body class="font-sans">
+    <!-- Custom Reticle Cursor -->
+    <div id="cursor-box" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div id="cursor-dot" aria-hidden="true"></div>
+
+    <div id="pb"></div>
+    <div id="toast" role="status"></div>
+
+    <!-- Morphing Header -->
+    <header id="hdr">
+      <div id="nav-shell">
+        <!-- Left Nav Links -->
+        <div class="nav-part hidden md:flex">
+          <a href="#startedge" class="nav-link">Startedge</a>
+          <a href="#safaria" class="nav-link">Safaria</a>
+          <a href="#deshlink" class="nav-link">Deshlink</a>
+        </div>
+        <!-- Mobile Theme Toggle on Left -->
+        <div class="nav-part flex md:hidden">
+          <button
+            id="theme-m"
+            type="button"
+            aria-label="Toggle theme"
+            class="w-9 h-9 rounded-full grid place-items-center border border-[var(--line)]"
+          >
+            <span class="ti-slot"></span>
+          </button>
+        </div>
+
+        <!-- Centered Logo (always stays visible when shrunk) -->
+        <a href="#top" class="nav-logo" aria-label="Zobaer Home">
+          <span class="chip !w-9 !h-9 !rounded-xl" data-i="code"></span>
+          <span class="logo-text">ZOBAER</span>
+        </a>
+
+        <!-- Right Nav Links + Theme + Hamburger -->
+        <div class="nav-part">
+          <div class="hidden lg:flex items-center gap-1 mr-1">
+            <a href="#life" class="nav-link">Life</a>
+            <a href="#get" class="nav-link">CV / Mag</a>
+          </div>
+          <button
+            id="theme"
+            type="button"
+            aria-label="Toggle theme"
+            class="hidden md:grid w-9 h-9 rounded-full place-items-center border border-[var(--line)] hover:border-[var(--brand)] transition-colors"
+          >
+            <span class="ti-slot"></span>
+          </button>
+          <button
+            id="menu-open"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="drawer"
+            class="menu-btn"
+          >
+            <span class="hidden sm:inline">Menu</span>
+            <span class="hb-lines"><i></i><i></i></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Slide-Out Animated Drawer Menu -->
+    <div id="drawer-bg" aria-hidden="true"></div>
+    <aside
+      id="drawer"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Site navigation"
+    >
+      <div>
+        <div class="flex items-center justify-between mb-8">
+          <span
+            class="font-display font-bold text-sm uppercase tracking-widest mut"
+            >Navigation</span
+          >
+          <button
+            id="menu-close"
+            type="button"
+            class="inline-flex items-center gap-2 text-sm font-medium px-3 py-1.5 rounded-lg hover:bg-[var(--line)] transition-colors"
+          >
+            Close
+            <svg
+              class="w-5 h-5"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            >
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+        <nav id="drawer-nav" class="flex flex-col gap-1.5"></nav>
+      </div>
+
+      <div
+        class="pt-6 mt-8 border-t border-[var(--line)] grid grid-cols-2 gap-6 text-sm"
+      >
+        <div>
+          <p class="mut text-xs uppercase tracking-wider mb-3">Socials</p>
+          <div id="drawer-soc" class="flex flex-col gap-2"></div>
+        </div>
+        <div>
+          <p class="mut text-xs uppercase tracking-wider mb-3">Quick Links</p>
+          <div class="flex flex-col gap-2">
+            <button
+              type="button"
+              data-dl="cv"
+              class="text-left hover:text-[var(--brand)] transition-colors"
+            >
+              Download CV
+            </button>
+            <button
+              type="button"
+              data-dl="mag"
+              class="text-left hover:text-[var(--brand)] transition-colors"
+            >
+              Download Magazine
+            </button>
+            <a
+              href="#hello"
+              class="hover:text-[var(--brand)] transition-colors drawer-close-on-click"
+              >Contact</a
+            >
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <main id="top" class="max-w-6xl mx-auto px-4 sm:px-6">
+      <section
+        class="pt-36 pb-16 grid lg:grid-cols-[1.25fr_1fr] gap-12 items-center min-h-[100svh]"
+      >
+        <div>
+          <p
+            class="inline-flex items-center gap-3 card rounded-full px-4 py-2 text-sm"
+          >
+            <span class="dotp w-2.5 h-2.5 rounded-full bg-green-500"></span
+            >Dhaka, Bangladesh
+          </p>
+          <h1
+            class="font-display font-extrabold tracking-tight leading-[.98] text-[clamp(2.8rem,8vw,6rem)] mt-6"
+          >
+            Hi, I’m Zobaer. I live in two worlds:
+            <span style="color: var(--o)">code</span> and
+            <span style="color: var(--b)">journeys</span>.
+          </h1>
+          <p class="mt-6 text-xl mut h-8">
+            I’m a
+            <b id="role" class="font-medium" style="color: var(--brand)"></b
+            ><span style="animation: cur 1s infinite">|</span>
+          </p>
+          <p class="mt-4 mut max-w-lg leading-relaxed">
+            This is my personal space. Scroll down to walk through the places
+            I’ve worked, read my life story, or take it all with you.
+          </p>
+          <div class="mt-8 flex flex-wrap gap-3">
+            <button
+              type="button"
+              data-dl="cv"
+              class="btn"
+              style="background: var(--brand); color: #fff"
+            >
+              Download my CV<span data-i="download"></span>
+            </button>
+            <button
+              type="button"
+              data-dl="mag"
+              class="btn"
+              style="background: var(--pop); color: #0b0d1a"
+            >
+              Get the magazine<span data-i="book"></span>
+            </button>
+          </div>
+          <div id="soc" class="mt-8 flex gap-3"></div>
+        </div>
+        <div class="relative mx-auto w-full max-w-sm" id="hc">
+          <div class="card rounded-[2rem] p-3 rotate-2">
+            <div
+              class="aspect-[4/5] rounded-[1.5rem] relative overflow-hidden grid place-items-center"
+              style="
+                background: linear-gradient(145deg, var(--brand), #10125a 70%);
+              "
+            >
+              <!-- Replace with: <img src="your-photo.jpg" class="absolute inset-0 w-full h-full object-cover" alt="Zobaer Zahad Reza"> -->
+              <span
+                class="font-display font-extrabold text-[9rem] text-white/15"
+                >ZR</span
+              >
+              <span
+                class="absolute bottom-4 left-4 right-4 rounded-2xl px-4 py-3 text-sm flex items-center gap-3"
+                style="
+                  background: color-mix(in srgb, var(--card) 88%, transparent);
+                  backdrop-filter: blur(10px);
+                "
+                ><span data-i="pin" class="beat"></span>Dhaka<b
+                  id="clock"
+                  class="ml-auto tabular-nums font-medium"
+                ></b
+              ></span>
+            </div>
+          </div>
+          <span
+            class="float card rounded-2xl px-4 py-2.5 absolute -left-4 top-10 flex gap-2 items-center text-sm font-medium"
+            ><span
+              class="chip !w-8 !h-8 !rounded-lg"
+              style="background: var(--o); color: #fff"
+              data-i="terminal"
+            ></span
+            >Startedge</span
+          >
+          <span
+            class="float card rounded-2xl px-4 py-2.5 absolute -right-3 bottom-24 flex gap-2 items-center text-sm font-medium"
+            style="animation-delay: -2s"
+            ><span
+              class="chip !w-8 !h-8 !rounded-lg"
+              style="background: #1fa3ff; color: #fff"
+              data-i="plane"
+            ></span
+            >Safaria Travels</span
+          >
+        </div>
+      </section>
+      <section class="pb-24 grid md:grid-cols-3 gap-5" id="worlds"></section>
+    </main>
+
+    <div id="cos">
+      <div class="co" data-n="Startedge" data-c="#FF692E">
+        <!-- ===== WORLD 1: STARTEDGE ===== -->
+        <section id="startedge" class="se py-28">
+          <span class="gl left-[6%] top-16">&lt;/&gt;</span
+          ><span class="gl right-[8%] top-40" style="animation-delay: -2s"
+            >{ }</span
+          ><span class="gl left-[44%] bottom-8" style="animation-delay: -4s"
+            >=&gt;</span
+          >
+          <div
+            class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center"
+          >
+            <div class="rv">
+              <div
+                class="inline-flex items-center gap-3 rounded-2xl px-5 py-4 font-display font-extrabold text-3xl"
+                style="background: var(--o); color: #fff"
+              >
+                <span class="beat" data-i="terminal"></span>Startedge
+              </div>
+              <h2
+                class="font-display font-extrabold text-5xl md:text-7xl leading-[1] mt-8"
+              >
+                Where I write <span class="o">code</span>.
+              </h2>
+              <p class="mt-4 text-white/60 font-mono text-sm" id="se-meta"></p>
+              <p
+                class="mt-6 text-white/70 max-w-md leading-relaxed"
+                id="se-about"
+              ></p>
+            </div>
+            <div class="win rv">
+              <div
+                class="flex items-center gap-2 px-4 py-3 border-b border-white/10"
+              >
+                <i class="w-3 h-3 rounded-full bg-red-400"></i
+                ><i class="w-3 h-3 rounded-full bg-yellow-400"></i
+                ><i class="w-3 h-3 rounded-full bg-green-400"></i
+                ><span class="ml-3 text-xs text-white/40 font-mono"
+                  >startedge/zobaer.js</span
+                >
+              </div>
+              <pre id="code"></pre>
+            </div>
+          </div>
+        </section>
+        <section class="se py-20" id="se-stack">
+          <div
+            class="max-w-6xl mx-auto px-4 sm:px-6 grid lg:grid-cols-2 gap-12 items-center"
+          >
+            <div class="orb rv">
+              <div class="core">
+                <span class="text-white" data-i="terminal"></span>
+              </div>
+              <div class="rot"><div class="ring" id="ring"></div></div>
+            </div>
+            <div class="rv">
+              <h2 class="font-display font-bold text-4xl md:text-5xl">
+                What I do there
+              </h2>
+              <ul id="se-pts" class="mt-8 space-y-4"></ul>
+            </div>
+          </div>
+        </section>
+        <section class="se pt-12 pb-28" id="se-work">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <h2 class="font-display font-bold text-4xl md:text-5xl rv">
+              Things I’ve shipped
+            </h2>
+            <div
+              id="se-stats"
+              class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10"
+            ></div>
+            <div
+              id="se-pj"
+              class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 mt-8"
+            ></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="co" data-n="Safaria Travels" data-c="#1FA3FF">
+        <!-- ===== WORLD 2: SAFARIA ===== -->
+        <section id="safaria" class="sf pt-28 pb-24" style="min-height: 90vh">
+          <div
+            class="cl"
+            style="top: 10%; width: 220px; animation-duration: 60s"
+          >
+            <svg viewBox="0 0 64 32">
+              <path
+                d="M10 28a8 8 0 0 1 1-16 12 12 0 0 1 23-3 10 10 0 0 1 20 5 7 7 0 0 1-2 14z"
+                fill="#fff"
+              />
+            </svg>
+          </div>
+          <div
+            class="cl"
+            style="
+              top: 55%;
+              width: 150px;
+              animation-duration: 44s;
+              animation-delay: -20s;
+            "
+          >
+            <svg viewBox="0 0 64 32">
+              <path
+                d="M10 28a8 8 0 0 1 1-16 12 12 0 0 1 23-3 10 10 0 0 1 20 5 7 7 0 0 1-2 14z"
+                fill="#fff"
+              />
+            </svg>
+          </div>
+          <div
+            class="cl"
+            style="
+              top: 30%;
+              width: 280px;
+              animation-duration: 80s;
+              animation-delay: -45s;
+            "
+          >
+            <svg viewBox="0 0 64 32">
+              <path
+                d="M10 28a8 8 0 0 1 1-16 12 12 0 0 1 23-3 10 10 0 0 1 20 5 7 7 0 0 1-2 14z"
+                fill="#fff"
+              />
+            </svg>
+          </div>
+          <div class="pl" style="top: 18%" data-i="plane"></div>
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 rv">
+            <div
+              class="inline-flex items-center gap-3 rounded-2xl bg-white px-5 py-4 shadow-xl font-display font-extrabold text-3xl"
+              style="color: #0b3d91"
+            >
+              <span class="beat" style="color: #1fa3ff" data-i="plane"></span
+              >Safaria Travels
+            </div>
+            <h2
+              class="font-display font-extrabold text-5xl md:text-7xl leading-[1] mt-8 max-w-3xl"
+            >
+              Where I help people <span style="color: #1fa3ff">travel</span>.
+            </h2>
+            <p class="mt-4 font-medium" id="sf-meta" style="color: #0b3d91"></p>
+            <p
+              class="mt-6 max-w-md leading-relaxed text-[#2a4a7c]"
+              id="sf-about"
+            ></p>
+          </div>
+        </section>
+        <section class="sf pb-28" id="visa-flow">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 rv">
+            <h2 class="font-display font-bold text-4xl md:text-5xl">
+              From first call to approved visa
+            </h2>
+            <div class="relative mt-14">
+              <div class="rt hidden md:block">
+                <i></i><b data-i="plane"></b>
+              </div>
+              <div id="steps" class="grid md:grid-cols-5 gap-6 relative"></div>
+            </div>
+          </div>
+        </section>
+        <section class="dk pt-24 pb-28" id="dest">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <div class="rv flex items-center gap-4">
+              <span class="spin text-[#7dc4ff]" data-i="globe"></span>
+              <h2 class="font-display font-bold text-4xl md:text-5xl">
+                Where travellers go
+              </h2>
+            </div>
+            <div
+              id="sf-stats"
+              class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10"
+            ></div>
+            <div
+              id="tk"
+              class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-10"
+            ></div>
+          </div>
+        </section>
+      </div>
+
+      <div class="co" data-n="Deshlink" data-c="#3DDC97">
+        <!-- ===== WORLD 3: DESHLINK ===== -->
+        <section id="deshlink" class="dl pt-28 pb-24" style="min-height: 90vh">
+          <svg
+            class="net"
+            id="net"
+            viewBox="0 0 600 500"
+            preserveAspectRatio="xMaxYMid slice"
+            aria-hidden="true"
+          ></svg>
+          <div class="max-w-6xl mx-auto px-4 sm:px-6 rv">
+            <div
+              class="inline-flex items-center gap-3 rounded-2xl px-5 py-4 font-display font-extrabold text-3xl"
+              style="background: #3ddc97; color: #06201a"
+            >
+              <span class="beat" data-i="link"></span>deshlink
+            </div>
+            <h2
+              class="font-display font-extrabold text-5xl md:text-7xl leading-[1] mt-8 max-w-3xl"
+            >
+              Where it all <span style="color: #3ddc97">started</span>.
+            </h2>
+            <p
+              class="mt-4 font-mono text-sm"
+              style="color: #9be9c6"
+              id="dl-meta"
+            ></p>
+            <p
+              class="mt-6 max-w-md leading-relaxed text-emerald-50/75"
+              id="dl-about"
+            ></p>
+          </div>
+        </section>
+        <section class="dl pb-28" id="dl-work">
+          <div class="max-w-6xl mx-auto px-4 sm:px-6">
+            <h2 class="font-display font-bold text-4xl md:text-5xl rv">
+              What my first year taught me
+            </h2>
+            <div
+              id="dl-stats"
+              class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-10"
+            ></div>
+            <div id="dl-learn" class="grid md:grid-cols-2 gap-5 mt-8"></div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ===== BEYOND ===== -->
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <section id="life" class="pt-28 pb-12">
+        <h2
+          class="font-display font-extrabold text-5xl md:text-7xl leading-[1] rv"
+        >
+          My life <span style="color: var(--brand)">so far</span>.
+        </h2>
+        <p class="mut mt-4 max-w-md rv">
+          From the first day of school to today. Scroll slowly and watch the
+          line fill.
+        </p>
+        <ol class="lt mt-16" id="lifelist"></ol>
+      </section>
+      <section id="done" class="pb-24">
+        <h2 class="font-display font-bold text-4xl md:text-5xl mb-10 rv">
+          Things I’ve done along the way
+        </h2>
+        <div id="dn" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+      </section>
+      <section id="beyond" class="py-28 grid md:grid-cols-2 gap-6">
+        <div class="card rounded-[2rem] p-8 rv">
+          <h2
+            class="font-display font-bold text-3xl mb-6 flex items-center gap-3"
+          >
+            <span data-i="star" class="beat"></span>Skills I carry everywhere
+          </h2>
+          <div id="sk" class="space-y-5"></div>
+        </div>
+        <div class="card rounded-[2rem] p-8 rv">
+          <h2
+            class="font-display font-bold text-3xl mb-8 flex items-center gap-3"
+          >
+            <span data-i="cap" class="float"></span>Education
+          </h2>
+          <ol class="tl" id="edu"></ol>
+          <div id="int" class="flex flex-wrap gap-2 mt-4"></div>
+        </div>
+      </section>
+      <section id="get" class="pb-24">
+        <h2 class="font-display font-bold text-4xl md:text-5xl mb-10 rv">
+          Take my story with you
+        </h2>
+        <div class="grid md:grid-cols-2 gap-6">
+          <div
+            class="card rounded-[2rem] p-8 rv flex flex-col justify-between gap-8 min-h-[22rem]"
+          >
+            <div>
+              <span class="chip" data-i="file"></span>
+              <h3 class="font-display font-bold text-3xl mt-6">My CV</h3>
+              <p class="mut mt-3 max-w-sm">
+                A clean one‑page résumé with my experience, projects, skills and
+                education.
+              </p>
+            </div>
+            <button
+              type="button"
+              data-dl="cv"
+              class="btn self-start"
+              style="background: var(--brand); color: #fff"
+            >
+              Download CV (PDF)<span data-i="download"></span>
+            </button>
+          </div>
+          <div
+            class="card rounded-[2rem] p-8 rv grid sm:grid-cols-[1fr_auto] gap-8 items-center min-h-[22rem]"
+            style="background: #0b0d1a; color: #eef0f6; border: 0"
+          >
+            <div>
+              <span class="chip" data-i="book"></span>
+              <h3 class="font-display font-bold text-3xl mt-6">The magazine</h3>
+              <p class="opacity-70 mt-3 max-w-xs">
+                My journey as a seven‑page magazine: Startedge, Safaria Travels,
+                Deshlink and my life story.
+              </p>
+              <button
+                type="button"
+                data-dl="mag"
+                class="btn mt-8"
+                style="background: var(--pop); color: #0b0d1a"
+              >
+                Download magazine<span data-i="download"></span>
+              </button>
+            </div>
+            <div class="mag mx-auto">
+              <div
+                class="w-40 h-56 rounded-r-xl rounded-l-sm p-4 flex flex-col justify-between"
+                style="
+                  background: linear-gradient(160deg, #2f3bff, #10125a);
+                  border-left: 6px solid #d4ff3a;
+                "
+              >
+                <span class="text-[10px] tracking-wider text-white/70"
+                  >THE PERSONAL ISSUE</span
+                >
+                <div>
+                  <p
+                    class="font-display font-extrabold text-2xl leading-none text-white"
+                  >
+                    Zobaer<br />Zahad<br />Reza
+                  </p>
+                  <i
+                    class="block h-1 w-10 mt-3"
+                    style="background: #d4ff3a"
+                  ></i>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="hello" class="pb-16">
+        <div class="card rounded-[2rem] p-8 md:p-10 rv">
+          <h2 class="font-display font-bold text-3xl">Say hello</h2>
+          <p class="mut mt-2">
+            I’m always happy to chat about code, travel or anything in between.
+          </p>
+          <ul id="ci" class="mt-6 grid sm:grid-cols-3 gap-4"></ul>
+        </div>
+      </section>
+    </div>
+    <footer
+      class="max-w-6xl mx-auto px-6 pb-10 text-sm mut flex flex-wrap justify-between gap-3"
+    >
+      <span>© <span id="yr"></span> Zobaer Zahad Reza</span
+      ><span>Made by hand in Dhaka.</span>
+    </footer>
+
+    <div id="chap" aria-hidden="true">
+      <div
+        class="flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-medium text-white"
+        style="
+          background: rgba(11, 13, 26, 0.88);
+          backdrop-filter: blur(10px);
+          border: 1px solid rgba(255, 255, 255, 0.15);
+        "
+      >
+        <span
+          class="w-2.5 h-2.5 rounded-full"
+          style="background: var(--c, #fff)"
+        ></span
+        ><span id="chap-n"></span><span id="chap-d" class="flex gap-1.5"></span>
+      </div>
+    </div>
+
+    <script>
+      /* ===== EDIT YOUR CONTENT HERE ===== */
+      const ME = {
+        name: "Zobaer Zahad Reza",
+        email: "hello@zobaerzahadreza.com",
+        phone: "+880 1XXX-XXXXXX",
+        loc: "Dhaka, Bangladesh",
+        tz: "Asia/Dhaka",
+        roles: [
+          "MERN Stack Developer",
+          "Visa Executive Officer",
+          "Lifelong Learner",
+        ],
+        soc: [
+          ["github", "https://github.com/zobaer-zahad-reza", "GitHub"],
+          ["in", "https://linkedin.com", "LinkedIn"],
+          ["ig", "https://www.instagram.com/zobaerzahadreza/", "Instagram"],
+          ["fb", "https://facebook.com", "Facebook"],
+          ["wa", "https://wa.me/8801000000000", "WhatsApp"],
+        ],
+        letter:
+          "I spend my days in two very different places: a code editor and a visa desk. This issue is a short tour of both, and of what each has taught me.",
+        se: {
+          role: "MERN Stack Developer",
+          period: "2022 – Present",
+          about:
+            "At Startedge I design and build web products end to end, from the database to the screen. Replace this with a few lines about your team and your role.",
+          pts: [
+            [
+              "layers",
+              "Build full‑stack apps with MongoDB, Express, React and Node.",
+            ],
+            ["layout", "Turn designs into fast, responsive React interfaces."],
+            [
+              "server",
+              "Write secure REST APIs with authentication and payments.",
+            ],
+            ["git", "Review code, fix bugs and ship with Git and CI."],
+          ],
+          tools: [
+            ["layers", "React"],
+            ["server", "Node"],
+            ["db", "Mongo"],
+            ["code", "Express"],
+            ["git", "Git"],
+          ],
+          stats: [
+            ["rocket", 20, "+", "Projects shipped"],
+            ["git", 1500, "+", "Commits"],
+            ["users", 10, "+", "Clients served"],
+            ["shield", 99, "%", "Uptime goal"],
+          ],
+          pj: [
+            [
+              "Visa Tracker",
+              "Track every file from document check to approval.",
+              "React · Node · MongoDB",
+            ],
+            [
+              "Tour Booking",
+              "Browse tours, pick dates and pay online.",
+              "MERN · Stripe",
+            ],
+            [
+              "Online Store",
+              "Cart, orders, payments and an admin panel.",
+              "MERN · Redux",
+            ],
+            [
+              "Job Board",
+              "Employers post roles, candidates apply.",
+              "MERN · JWT",
+            ],
+            [
+              "Hotel Finder",
+              "Search stays with filters and maps.",
+              "React · Tailwind",
+            ],
+            [
+              "Company Site",
+              "Fast marketing pages for a local brand.",
+              "HTML · Tailwind · JS",
+            ],
+          ],
+        },
+        sf: {
+          role: "Visa Executive Officer",
+          period: "2023 – Present",
+          about:
+            "At Safaria Travels I guide travellers through the paperwork, appointments and waiting, so they can focus on the trip. Replace this with your own words.",
+          steps: [
+            [
+              "phone",
+              "Free consultation",
+              "Understand the plan and pick the right visa.",
+            ],
+            [
+              "file",
+              "Document check",
+              "Review every paper so nothing is missed.",
+            ],
+            ["cal", "Appointment", "Book the embassy or visa centre slot."],
+            ["send", "Submission", "File the application and follow it daily."],
+            ["ok", "Approval", "Share the result and get them ready to fly."],
+          ],
+          stats: [
+            ["shield", 500, "+", "Visas processed"],
+            ["globe", 10, "+", "Countries covered"],
+            ["users", 400, "+", "Happy travellers"],
+            ["star", 98, "%", "Approval goal"],
+          ],
+          dest: [
+            ["United Kingdom", "LHR"],
+            ["USA", "JFK"],
+            ["Canada", "YYZ"],
+            ["Australia", "SYD"],
+            ["Malaysia", "KUL"],
+            ["Singapore", "SIN"],
+            ["UAE", "DXB"],
+            ["Thailand", "BKK"],
+            ["Türkiye", "IST"],
+            ["Schengen", "CDG"],
+          ],
+        },
+        dl: {
+          role: "Junior Web Developer",
+          period: "2021 – 2022 (1 year)",
+          about:
+            "My first full‑time job. I learned how real software is planned, built and shipped, and how to work with a team. Replace this with your own story.",
+          learn: [
+            [
+              "code",
+              "Shipping real features",
+              "Replace with what you built there.",
+            ],
+            [
+              "users",
+              "Working in a team",
+              "Replace with how you worked with others.",
+            ],
+            [
+              "git",
+              "Git and code reviews",
+              "Replace with what you learned about quality.",
+            ],
+            [
+              "rocket",
+              "My first live project",
+              "Replace with the first thing you launched.",
+            ],
+          ],
+          stats: [
+            ["briefcase", 1, " year", "In my first job"],
+            ["rocket", 5, "+", "Features shipped"],
+            ["git", 200, "+", "Commits"],
+            ["users", 5, "+", "Teammates"],
+          ],
+        },
+        life: [
+          [
+            "Early years",
+            "star",
+            "Where it began",
+            "Write about where you grew up, your family and what you loved as a kid.",
+            "#2F3BFF",
+          ],
+          [
+            "2015 – 2017",
+            "book",
+            "School days",
+            "Add your school memories, favourite subjects and friends.",
+            "#2F3BFF",
+          ],
+          [
+            "2017 – 2019",
+            "cap",
+            "College",
+            "The years you first got curious about computers.",
+            "#2F3BFF",
+          ],
+          [
+            "2019",
+            "code",
+            "My first lines of code",
+            "The day you wrote your first web page. Add the real story here.",
+            "#2F3BFF",
+          ],
+          [
+            "2019 – 2023",
+            "cap",
+            "University",
+            "B.Sc. in Computer Science & Engineering. Add what you enjoyed most.",
+            "#2F3BFF",
+          ],
+          [
+            "2021 – 2022",
+            "link",
+            "First job at Deshlink",
+            "One year that taught me how real teams build software.",
+            "#1FB57A",
+          ],
+          [
+            "2022",
+            "terminal",
+            "Joined Startedge",
+            "Became a full‑time MERN stack developer.",
+            "#FF692E",
+          ],
+          [
+            "2023",
+            "plane",
+            "Joined Safaria Travels",
+            "Started helping travellers as a Visa Executive Officer.",
+            "#1FA3FF",
+          ],
+          [
+            "Today",
+            "rocket",
+            "Still learning",
+            "Building things, helping people travel and growing every day.",
+            "#2F3BFF",
+          ],
+        ],
+        done: [
+          [
+            "award",
+            "Certificates",
+            "Add the courses and certificates you have completed.",
+          ],
+          [
+            "rocket",
+            "Side projects",
+            "Apps you built for fun or to learn something new.",
+          ],
+          [
+            "users",
+            "Community",
+            "Clubs, volunteering or meetups you took part in.",
+          ],
+          ["compass", "Travel", "Places you have visited and loved."],
+          [
+            "book",
+            "Always learning",
+            "Books and courses you are working through right now.",
+          ],
+          [
+            "star",
+            "Proud moments",
+            "Hackathons, awards or milestones you are proud of.",
+          ],
+        ],
+        skills: [
+          ["React", 90],
+          ["Node.js & Express", 85],
+          ["MongoDB", 85],
+          ["Visa documentation", 95],
+          ["Client counselling", 92],
+          ["Itinerary planning", 80],
+        ],
+        edu: [
+          [
+            "B.Sc. in Computer Science & Engineering",
+            "Your University",
+            "2019 – 2023",
+            "Add your focus area or result.",
+          ],
+          [
+            "Higher Secondary Certificate",
+            "Your College",
+            "2017 – 2019",
+            "Science group.",
+          ],
+          [
+            "Secondary School Certificate",
+            "Your School",
+            "2015 – 2017",
+            "Science group.",
+          ],
+        ],
+        interests: ["Travel", "Photography", "Football", "Reading"],
+      };
+
+      const P = {
+        code: "m16 18 6-6-6-6M8 6l-6 6 6 6",
+        terminal: "m4 17 6-6-6-6M12 19h8",
+        server: "M2 3h20v7H2zM2 14h20v7H2zM6 6.5h.01M6 17.5h.01",
+        db: "M3 5c0-1.1 4-2 9-2s9 .9 9 2-4 2-9 2-9-.9-9-2zM3 5v14c0 1.1 4 2 9 2s9-.9 9-2V5M3 12c0 1.1 4 2 9 2s9-.9 9-2",
+        layers: "m12 2 10 5-10 5L2 7zM2 17l10 5 10-5M2 12l10 5 10-5",
+        layout: "M3 3h18v18H3zM3 9h18M9 21V9",
+        git: "M6 3v12M18 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 9a9 9 0 0 1-9 9",
+        plane:
+          "M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z",
+        globe:
+          "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20",
+        mail: "M3 5h18v14H3zM3 7l9 6 9-6",
+        pin: "M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0zM12 7a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
+        phone:
+          "M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z",
+        github:
+          "M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.1-.3 6.4-1.5 6.4-7A5.4 5.4 0 0 0 20 4.8 5 5 0 0 0 19.9 1S18.7.7 16 2.5a13.4 13.4 0 0 0-7 0C6.3.7 5.1 1 5.1 1A5 5 0 0 0 5 4.8a5.4 5.4 0 0 0-1.5 3.7c0 5.5 3.3 6.7 6.4 7a3.4 3.4 0 0 0-1 2.6V22",
+        in: "M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2zM4 2a2 2 0 1 0 0 4 2 2 0 0 0 0-4z",
+        ig: "M4 2h16a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zM16 11.4a4 4 0 1 1-7.9 1.2 4 4 0 0 1 7.9-1.2zM17.5 6.5h.01",
+        fb: "M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z",
+        wa: "M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.6A8.4 8.4 0 1 1 21 11.5z",
+        sun: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4",
+        moon: "M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z",
+        arrow: "M7 17 17 7M7 7h10v10",
+        cap: "m22 9-10-5L2 9l10 5zM6 11v5c0 1 3 3 6 3s6-2 6-3v-5",
+        rocket:
+          "M5 15c-1.5 1.3-2 5-2 5s3.7-.5 5-2M12 15l-3-3a22 22 0 0 1 2-4 12 12 0 0 1 11-6c0 3-1 8-6 11a22 22 0 0 1-4 2zM9 12H4s.6-3 2-4c1.6-1 5 0 5 0M12 15v5s3-.6 4-2c1-1.6 0-5 0-5",
+        shield: "M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10zM9 12l2 2 4-4",
+        send: "m22 2-11 11M22 2l-7 20-4-9-9-4z",
+        star: "m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z",
+        users:
+          "M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM23 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8",
+        ok: "M20 6 9 17l-5-5",
+        download:
+          "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3",
+        book: "M4 19.5A2.5 2.5 0 0 1 6.5 17H20V2H6.5A2.5 2.5 0 0 0 4 4.5zM4 19.5V22h16",
+        file: "M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h8",
+        cal: "M3 4h18v18H3zM16 2v4M8 2v4M3 10h18",
+        link: "M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7",
+        award:
+          "M12 15a6 6 0 1 0 0-12 6 6 0 0 0 0 12zM8.2 13.9 7 23l5-3 5 3-1.2-9.1",
+        compass: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM16 8l-2 6-6 2 2-6z",
+        briefcase: "M3 7h18v13H3zM8 7V4h8v3M3 13h18",
+      };
+      const ic = (n) =>
+        `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+      const $ = (s) => document.querySelector(s),
+        $$ = (s) => document.querySelectorAll(s);
+      const stat = (a) =>
+        a
+          .map(
+            ([i, n, s, l]) =>
+              `<div class="rv sc p-6"><span class="chip">${ic(i)}</span><p class="font-display font-extrabold text-5xl mt-5"><span class="cnt" data-n="${n}">0</span>${s}</p><p class="mt-1 opacity-60">${l}</p></div>`,
+          )
+          .join("");
+
+      /* ===== DRAWER NAV LINKS & SOCIALS ===== */
+      const NAV_ITEMS = [
+        ["top", "Home"],
+        ["startedge", "Startedge"],
+        ["safaria", "Safaria Travels"],
+        ["deshlink", "Deshlink"],
+        ["life", "Life Story"],
+        ["beyond", "Skills & Edu"],
+        ["get", "Downloads"],
+        ["hello", "Contact"],
+      ];
+      $("#drawer-nav").innerHTML = NAV_ITEMS.map(
+        ([id, label], i) =>
+          `<a href="#${id}" class="drawer-link ${i === 0 ? "active" : ""}" style="transition-delay:${i * 45}ms">${label}</a>`,
+      ).join("");
+      $("#drawer-soc").innerHTML = ME.soc
+        .map(
+          ([i, u, name]) =>
+            `<a href="${u}" target="_blank" rel="noopener noreferrer" class="hover:text-[var(--brand)] transition-colors">${name}</a>`,
+        )
+        .join("");
+
+      /* ===== DRAWER OPEN / CLOSE LOGIC ===== */
+      const drawer = $("#drawer"),
+        drawerBg = $("#drawer-bg"),
+        menuOpen = $("#menu-open"),
+        menuClose = $("#menu-close");
+      const setDrawer = (open) => {
+        drawer.classList.toggle("open", open);
+        drawerBg.classList.toggle("open", open);
+        menuOpen.setAttribute("aria-expanded", String(open));
+        document.body.style.overflow = open ? "hidden" : "";
+      };
+      menuOpen.addEventListener("click", () => setDrawer(true));
+      menuClose.addEventListener("click", () => setDrawer(false));
+      drawerBg.addEventListener("click", () => setDrawer(false));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && drawer.classList.contains("open"))
+          setDrawer(false);
+      });
+      $$("#drawer-nav a, .drawer-close-on-click").forEach((a) =>
+        a.addEventListener("click", () => {
+          $$("#drawer-nav a").forEach((x) => x.classList.remove("active"));
+          if (a.classList.contains("drawer-link")) a.classList.add("active");
+          setDrawer(false);
+        }),
+      );
+
+      /* ===== POPULATE CONTENT ===== */
+      $("#soc").innerHTML = ME.soc
+        .map(
+          ([i, u, name]) =>
+            `<a href="${u}" target="_blank" rel="noopener noreferrer" aria-label="${name}" class="card w-11 h-11 rounded-full grid place-items-center hover:!bg-[var(--pop)] hover:text-black">${ic(i)}</a>`,
+        )
+        .join("");
+      $("#worlds").innerHTML =
+        `<a href="#startedge" class="rv card rounded-[2rem] p-8 flex flex-col justify-between min-h-[15rem] group" style="background:#120C09;color:#fff;border:0"><div class="flex justify-between"><span class="chip" style="background:var(--o);color:#fff">${ic("terminal")}</span><span class="opacity-50 group-hover:opacity-100">${ic("arrow")}</span></div><div><p class="font-display font-bold text-3xl">Startedge</p><p class="text-white/60 mt-1">The code world. ${ME.se.role}.</p></div></a>
+<a href="#safaria" class="rv card rounded-[2rem] p-8 flex flex-col justify-between min-h-[15rem] group" style="background:linear-gradient(#cfe8ff,#fff);color:#0A2A5E;border:0"><div class="flex justify-between"><span class="chip" style="background:#1FA3FF;color:#fff">${ic("plane")}</span><span class="opacity-50 group-hover:opacity-100">${ic("arrow")}</span></div><div><p class="font-display font-bold text-3xl">Safaria Travels</p><p class="opacity-70 mt-1">The journey world. ${ME.sf.role}.</p></div></a>
+<a href="#deshlink" class="rv card rounded-[2rem] p-8 flex flex-col justify-between min-h-[15rem] group" style="background:#06201A;color:#E6FFF4;border:0"><div class="flex justify-between"><span class="chip" style="background:#3DDC97;color:#06201A">${ic("link")}</span><span class="opacity-50 group-hover:opacity-100">${ic("arrow")}</span></div><div><p class="font-display font-bold text-3xl">Deshlink</p><p class="opacity-60 mt-1">Where it started. ${ME.dl.role}.</p></div></a>`;
+      $("#se-meta").textContent = `${ME.se.role}  /  ${ME.se.period}`;
+      $("#se-about").textContent = ME.se.about;
+      $("#sf-meta").textContent = `${ME.sf.role} · ${ME.sf.period}`;
+      $("#sf-about").textContent = ME.sf.about;
+      $("#dl-meta").textContent = `${ME.dl.role}  /  ${ME.dl.period}`;
+      $("#dl-about").textContent = ME.dl.about;
+      $("#dl-stats").innerHTML = stat(ME.dl.stats);
+      $("#dl-learn").innerHTML = ME.dl.learn
+        .map(
+          ([i, t, d]) =>
+            `<div class="rv sc p-6 flex gap-5 hv"><span class="chip">${ic(i)}</span><div><h3 class="font-display font-bold text-xl">${t}</h3><p class="mt-2 text-sm opacity-65">${d}</p></div></div>`,
+        )
+        .join("");
+      const NP = [
+          [80, 100],
+          [220, 60],
+          [360, 150],
+          [500, 90],
+          [150, 260],
+          [320, 300],
+          [470, 250],
+          [250, 430],
+          [430, 420],
+          [560, 360],
+        ],
+        NL = [
+          [0, 1],
+          [1, 2],
+          [2, 3],
+          [0, 4],
+          [2, 5],
+          [4, 5],
+          [5, 6],
+          [3, 6],
+          [5, 7],
+          [6, 8],
+          [8, 9],
+          [6, 9],
+          [7, 8],
+        ];
+      $("#net").innerHTML =
+        NL.map(
+          ([a, b]) =>
+            `<line x1="${NP[a][0]}" y1="${NP[a][1]}" x2="${NP[b][0]}" y2="${NP[b][1]}"/>`,
+        ).join("") +
+        NP.map(
+          ([x, y], i) =>
+            `<circle cx="${x}" cy="${y}" r="${i % 3 ? 5 : 8}" style="animation-delay:-${i * 0.4}s"/>`,
+        ).join("");
+      $("#lifelist").innerHTML = ME.life
+        .map(
+          ([w, i, t, x, c]) =>
+            `<li class="rv" style="--c:${c}"><span class="nd">${ic(i)}</span><div class="lc"><span class="inline-block rounded-full px-3 py-1 text-xs font-medium text-white" style="background:${c}">${w}</span><h3 class="font-display font-bold text-2xl mt-3">${t}</h3><p class="mut mt-2 leading-relaxed">${x}</p></div></li>`,
+        )
+        .join("");
+      $("#dn").innerHTML = ME.done
+        .map(
+          ([i, t, d]) =>
+            `<div class="rv card rounded-3xl p-6"><span class="chip">${ic(i)}</span><h3 class="font-display font-bold text-xl mt-5">${t}</h3><p class="mut mt-2 text-sm">${d}</p></div>`,
+        )
+        .join("");
+      $("#se-pts").innerHTML = ME.se.pts
+        .map(
+          ([i, t]) =>
+            `<li class="hv flex gap-4 items-start"><span class="chip !w-11 !h-11">${ic(i)}</span><span class="text-white/75 pt-2">${t}</span></li>`,
+        )
+        .join("");
+      const n = ME.se.tools.length;
+      $("#ring").innerHTML = ME.se.tools
+        .map(
+          ([i, t], k) =>
+            `<div style="--a:${(360 / n) * k}deg"><div class="cc" title="${t}">${ic(i)}</div></div>`,
+        )
+        .join("");
+      $("#se-stats").innerHTML = stat(ME.se.stats);
+      $("#se-pj").innerHTML = ME.se.pj
+        .map(
+          ([t, d, s]) =>
+            `<article class="rv sc p-6"><div class="flex justify-between items-start"><span class="font-display font-extrabold text-5xl o opacity-80">${t
+              .split(" ")
+              .map((w) => w[0])
+              .join(
+                "",
+              )}</span><a href="#" aria-label="Open ${t}" class="opacity-50 hover:opacity-100">${ic("arrow")}</a></div><h3 class="font-display font-bold text-xl mt-5">${t}</h3><p class="text-white/60 text-sm mt-2">${d}</p><p class="font-mono text-xs mt-4 o">${s}</p></article>`,
+        )
+        .join("");
+      $("#steps").innerHTML = ME.sf.steps
+        .map(
+          ([i, t, d], k) =>
+            `<div class="text-center md:text-left"><div class="stp mx-auto md:mx-0" style="animation-delay:${0.5 + k * 0.6}s">${ic(i)}</div><h3 class="font-display font-bold text-lg mt-5">${t}</h3><p class="text-sm mt-2 text-[#2a4a7c]">${d}</p></div>`,
+        )
+        .join("");
+      $("#sf-stats").innerHTML = stat(ME.sf.stats).replace(
+        /sc p-6/g,
+        "p-6 rounded-3xl bg-white/10 border border-white/15",
+      );
+      $("#tk").innerHTML = ME.sf.dest
+        .map(
+          ([c, a]) =>
+            `<div class="rv tk"><div class="flex-1 p-5 pr-8"><span class="st">VISA SUPPORT</span><p class="text-xs opacity-60 font-medium">BOARDING PASS</p><div class="flex items-center gap-3 mt-3 font-display font-extrabold text-3xl">DAC<span class="fly" style="color:#1FA3FF">${ic("plane")}</span>${a}</div><p class="mt-2 font-medium">${c}</p></div><div class="w-24 border-l-2 border-dashed border-[#0A2A5E]/30 grid place-items-center p-3"><div class="grid grid-cols-4 gap-0.5">${Array.from({ length: 16 }, (_, k) => `<i class="w-2 h-2 ${(k * 7 + c.length) % 3 ? "bg-[#0A2A5E]" : "bg-transparent"}"></i>`).join("")}</div></div></div>`,
+        )
+        .join("");
+      $("#sk").innerHTML = ME.skills
+        .map(
+          ([t, v]) =>
+            `<div><div class="flex justify-between text-sm mb-2"><span>${t}</span><span class="mut">${v}%</span></div><div class="bar"><i data-w="${v}" style="--w:${v}%"></i></div></div>`,
+        )
+        .join("");
+      $("#edu").innerHTML = ME.edu
+        .map(
+          ([r, o, d, t]) =>
+            `<li><span class="dt">${ic("cap")}</span><p class="text-xs mut">${d}</p><h3 class="font-display font-bold text-lg mt-1">${r}</h3><p style="color:var(--brand)" class="font-medium">${o}</p><p class="mut mt-1 text-sm">${t}</p></li>`,
+        )
+        .join("");
+      $("#int").innerHTML = ME.interests
+        .map(
+          (t) =>
+            `<span class="rounded-full px-4 py-1.5 text-sm border" style="border-color:var(--line)">${t}</span>`,
+        )
+        .join("");
+      $("#ci").innerHTML = [
+        ["mail", ME.email, "mailto:" + ME.email],
+        ["phone", ME.phone, "tel:" + ME.phone.replace(/[^+\d]/g, "")],
+        ["pin", ME.loc, ""],
+      ]
+        .map(
+          ([i, t, h]) =>
+            `<li class="flex items-center gap-3"><span class="chip">${ic(i)}</span>${h ? `<a class="hover:underline break-all" href="${h}">${t}</a>` : `<span>${t}</span>`}</li>`,
+        )
+        .join("");
+      $("#yr").textContent = new Date().getFullYear();
+      $$("[data-i]").forEach((e) => {
+        if (!e.firstChild) e.innerHTML = ic(e.dataset.i);
+      });
+
+      /* ===== THEME TOGGLE (desktop + mobile) ===== */
+      const root = document.documentElement;
+      const dark = () =>
+        root.dataset.theme
+          ? root.dataset.theme === "dark"
+          : matchMedia("(prefers-color-scheme:dark)").matches;
+      const updateThemeIcons = () => {
+        $$(".ti-slot").forEach(
+          (s) =>
+            (s.innerHTML = `<span class="beat">${ic(dark() ? "sun" : "moon")}</span>`),
+        );
+      };
+      const toggleTheme = () => {
+        root.dataset.theme = dark() ? "light" : "dark";
+        updateThemeIcons();
+      };
+      updateThemeIcons();
+      $("#theme")?.addEventListener("click", toggleTheme);
+      $("#theme-m")?.addEventListener("click", toggleTheme);
+
+      /* ===== TYPING ROLE & DHAKA CLOCK ===== */
+      let ri = 0,
+        ci = 0,
+        del = false;
+      const rl = $("#role");
+      (function t() {
+        const w = ME.roles[ri];
+        ci += del ? -1 : 1;
+        rl.textContent = w.slice(0, ci);
+        let d = del ? 35 : 70;
+        if (!del && ci === w.length) {
+          del = true;
+          d = 1400;
+        } else if (del && !ci) {
+          del = false;
+          ri = (ri + 1) % ME.roles.length;
+          d = 300;
+        }
+        setTimeout(t, d);
+      })();
+      const clk = $("#clock"),
+        tk = () => {
+          try {
+            clk.textContent = new Intl.DateTimeFormat("en-GB", {
+              timeZone: ME.tz,
+              hour: "2-digit",
+              minute: "2-digit",
+              hour12: false,
+            }).format(new Date());
+          } catch (e) {}
+        };
+      tk();
+      setInterval(tk, 10000);
+
+      /* ===== MORPHING NAVBAR ON SCROLL + STACKED COMPANIES ===== */
+      const navShell = $("#nav-shell");
+      let lastY = scrollY;
+      const cos = [...$$(".co")],
+        last = cos.length - 1,
+        chap = $("#chap"),
+        lt = $("#lifelist");
+      cos.forEach((c, i) => {
+        if (i < last)
+          c.insertAdjacentHTML("beforeend", '<div class="dim"></div>');
+      });
+      const setTop = () =>
+        cos.forEach((c, i) => {
+          if (i < last)
+            c.style.top = Math.min(0, innerHeight - c.offsetHeight) + "px";
+        });
+      new ResizeObserver(setTop).observe(document.body);
+      addEventListener("resize", setTop);
+      addEventListener("load", setTop);
+      setTop();
+
+      function onScroll() {
+        const y = scrollY,
+          vh = innerHeight,
+          de = document.documentElement;
+        $("#pb").style.width = (y / (de.scrollHeight - vh)) * 100 + "%";
+
+        if (!drawer.classList.contains("open")) {
+          if (y > 120 && y > lastY + 6) navShell.classList.add("compact");
+          else if (y < lastY - 6 || y <= 80)
+            navShell.classList.remove("compact");
+        }
+        lastY = y;
+
+        cos.forEach((c, i) => {
+          if (i === last) return;
+          const t = cos[i + 1].getBoundingClientRect().top,
+            p = Math.min(1, Math.max(0, 1 - t / vh));
+          c.style.transform = `scale(${1 - 0.05 * p})`;
+          c.lastElementChild.style.opacity = 0.55 * p;
+        });
+
+        let cur = -1;
+        cos.forEach((c, i) => {
+          if (c.getBoundingClientRect().top < vh * 0.5) cur = i;
+        });
+        const on =
+          cur >= 0 && cos[last].getBoundingClientRect().bottom > vh * 0.5;
+        chap.classList.toggle("on", on);
+        if (on) {
+          const c = cos[cur].dataset.c;
+          $("#chap-n").textContent = cos[cur].dataset.n;
+          chap.style.setProperty("--c", c);
+          $("#chap-d").innerHTML = cos
+            .map(
+              (_, i) =>
+                `<i class="w-2 h-2 rounded-full" style="background:${i === cur ? c : "rgba(255,255,255,.3)"}"></i>`,
+            )
+            .join("");
+        }
+        const r = lt.getBoundingClientRect();
+        lt.style.setProperty(
+          "--p",
+          Math.min(1, Math.max(0, (vh * 0.65 - r.top) / r.height)),
+        );
+      }
+      addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      /* ===== CUSTOM BRACKET RETICLE CURSOR ===== */
+      if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
+        const cDot = $("#cursor-dot"),
+          cBox = $("#cursor-box");
+        let mx = innerWidth / 2,
+          my = innerHeight / 2,
+          bx = mx,
+          by = my;
+        let hoveredEl = null;
+
+        addEventListener(
+          "mousemove",
+          (e) => {
+            mx = e.clientX;
+            my = e.clientY;
+            cDot.style.left = mx + "px";
+            cDot.style.top = my + "px";
+          },
+          { passive: true },
+        );
+
+        const INTERACTIVE = 'a, button, [role="button"], .tk';
+        document.addEventListener("mouseover", (e) => {
+          const target = e.target.closest(INTERACTIVE);
+          if (target) {
+            hoveredEl = target;
+            cBox.classList.add("hovering");
+            cDot.classList.add("hovering");
+          }
+        });
+        document.addEventListener("mouseout", (e) => {
+          const target = e.target.closest(INTERACTIVE);
+          if (target && !e.relatedTarget?.closest(INTERACTIVE)) {
+            hoveredEl = null;
+            cBox.classList.remove("hovering");
+            cDot.classList.remove("hovering");
+            cBox.style.width = "32px";
+            cBox.style.height = "32px";
+          }
+        });
+
+        (function loop() {
+          let tx = mx,
+            ty = my;
+          if (hoveredEl) {
+            const r = hoveredEl.getBoundingClientRect();
+            tx = r.left + r.width / 2;
+            ty = r.top + r.height / 2;
+            cBox.style.width = r.width + 14 + "px";
+            cBox.style.height = r.height + 12 + "px";
+          }
+          bx += (tx - bx) * 0.18;
+          by += (ty - by) * 0.18;
+          cBox.style.left = bx + "px";
+          cBox.style.top = by + "px";
+          requestAnimationFrame(loop);
+        })();
+      }
+
+      /* ===== TYPING CODE EDITOR ===== */
+      const CODE = `const dev = {\n  name: 'Zobaer Zahad Reza',\n  company: 'Startedge',\n  stack: ['MongoDB', 'Express', 'React', 'Node'],\n};\n\nasync function ship(feature) {\n  await test(feature);\n  return deploy(feature);\n}\n\nship('something great');`;
+      const hl = (s) =>
+        s
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(
+            /\b(const|async|function|await|return)\b/g,
+            "<span class=k>$1</span>",
+          )
+          .replace(/'[^']*'/g, (m) => `<span class=s>${m}</span>`);
+      let typed = false;
+      const cd = $("#code");
+      const typeCode = () => {
+        if (typed) return;
+        typed = true;
+        let i = 0;
+        if (matchMedia("(prefers-reduced-motion:reduce)").matches)
+          i = CODE.length;
+        (function f() {
+          cd.innerHTML =
+            hl(CODE.slice(0, i)) +
+            '<span style="animation:cur 1s infinite">▍</span>';
+          if (i < CODE.length) {
+            i++;
+            setTimeout(f, 28);
+          }
+        })();
+      };
+
+      /* ===== REVEAL, COUNTERS & BARS ===== */
+      const io = new IntersectionObserver(
+        (es) =>
+          es.forEach((e) => {
+            if (!e.isIntersecting) return;
+            const x = e.target;
+            x.classList.add("in");
+            if (x.contains(cd)) typeCode();
+            x.querySelectorAll(".cnt").forEach((c) => {
+              const v = +c.dataset.n,
+                s = performance.now();
+              (function f(now) {
+                const p = Math.min((now - s) / 1600, 1);
+                c.textContent = Math.round((1 - Math.pow(1 - p, 4)) * v);
+                if (p < 1) requestAnimationFrame(f);
+              })(s);
+            });
+            x.querySelectorAll(".bar i").forEach(
+              (b) => (b.style.width = b.dataset.w + "%"),
+            );
+            io.unobserve(x);
+          }),
+        { threshold: 0.12 },
+      );
+      $$(".rv").forEach((e) => io.observe(e));
+
+      /* ===== PDF DOWNLOADS (CV & MAGAZINE) ===== */
+      const W = 595,
+        H = 842,
+        rgb = (h) => [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16));
+      const toast = (m) => {
+        const t = $("#toast");
+        t.textContent = m;
+        t.classList.add("on");
+        clearTimeout(toast.t);
+        toast.t = setTimeout(() => t.classList.remove("on"), 3200);
+      };
+      async function save(name, blob) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        toast("Downloading " + name);
+      }
+      const tx = (d, t, x, y, o = {}) => {
+        const {
+          s = 11,
+          c = "#111",
+          f = "helvetica",
+          st = "normal",
+          w = W - x - 40,
+          lh = 1.45,
+        } = o;
+        d.setFont(f, st);
+        d.setFontSize(s);
+        d.setTextColor(...rgb(c));
+        const L = d.splitTextToSize(String(t), w);
+        d.text(L, x, y);
+        return y + L.length * s * lh;
+      };
+      const fl = (d, c, x, y, w, h, r) => {
+        d.setFillColor(...rgb(c));
+        r ? d.roundedRect(x, y, w, h, r, r, "F") : d.rect(x, y, w, h, "F");
+      };
+      function cv(d) {
+        fl(d, "#0B0D1A", 0, 0, W, 118);
+        tx(d, ME.name, 40, 56, { s: 30, c: "#ffffff", st: "bold" });
+        tx(d, ME.sf.role + "  |  " + ME.se.role, 40, 80, {
+          s: 12,
+          c: "#D4FF3A",
+        });
+        tx(d, [ME.email, ME.phone, ME.loc].join("   |   "), 40, 102, {
+          s: 9.5,
+          c: "#cfd3ea",
+        });
+        let y = 150;
+        const h = (t) => {
+            fl(d, "#2F3BFF", 40, y - 10, 22, 2);
+            y = tx(d, t, 40, y + 8, { s: 12, st: "bold", c: "#2F3BFF" }) + 2;
+          },
+          job = (r, o, p, t) => {
+            tx(d, r + " - " + o, 40, y, { s: 11, st: "bold" });
+            tx(d, p, W - 150, y, { s: 9.5, c: "#666", w: 110 });
+            y = tx(d, t, 40, y + 14, { s: 10, c: "#444" }) + 8;
+          };
+        h("Summary");
+        y = tx(d, ME.letter, 40, y, { s: 10.5, c: "#333" }) + 14;
+        h("Experience");
+        job(ME.se.role, "Startedge", ME.se.period, ME.se.about);
+        job(ME.sf.role, "Safaria Travels", ME.sf.period, ME.sf.about);
+        job(ME.dl.role, "Deshlink", ME.dl.period, ME.dl.about);
+        y += 4;
+        h("Selected projects");
+        ME.se.pj.forEach((p) => {
+          y =
+            tx(d, p[0] + ": " + p[1] + " (" + p[2] + ")", 40, y, {
+              s: 10,
+              c: "#333",
+            }) + 1;
+        });
+        y += 12;
+        h("Skills");
+        y =
+          tx(d, ME.skills.map((s) => s[0]).join("  |  "), 40, y, {
+            s: 10.5,
+            c: "#333",
+          }) + 14;
+        h("Education");
+        ME.edu.forEach((e) => {
+          tx(d, e[0], 40, y, { s: 10.5, st: "bold" });
+          tx(d, e[2], W - 150, y, { s: 9.5, c: "#666", w: 110 });
+          y = tx(d, e[1], 40, y + 13, { s: 10, c: "#555" }) + 7;
+        });
+      }
+      function mag(d) {
+        const serif = (t, x, y, s, c, st = "bold") =>
+          tx(d, t, x, y, { s, c, f: "times", st, lh: 1.05 });
+        fl(d, "#0B0D1A", 0, 0, W, H);
+        d.setFillColor(...rgb("#D4FF3A"));
+        d.circle(470, 210, 110, "F");
+        d.setFillColor(...rgb("#2F3BFF"));
+        d.circle(520, 330, 70, "F");
+        tx(d, "THE PERSONAL ISSUE  |  2026", 50, 70, {
+          s: 10,
+          c: "#D4FF3A",
+          st: "bold",
+        });
+        serif("Zobaer", 50, 500, 84, "#ffffff");
+        serif("Zahad Reza", 50, 585, 64, "#ffffff", "italic");
+        fl(d, "#D4FF3A", 50, 620, 80, 5);
+        tx(d, "Code at Startedge. Journeys at Safaria Travels.", 50, 660, {
+          s: 14,
+          c: "#cfd3ea",
+        });
+        d.addPage();
+        fl(d, "#F6F5F1", 0, 0, W, H);
+        serif("Welcome", 50, 110, 48, "#0B0D1A");
+        let y = tx(d, ME.letter, 50, 150, {
+          s: 13,
+          c: "#333",
+          w: 420,
+          lh: 1.6,
+        });
+        serif("In this issue", 50, y + 40, 26, "#2F3BFF");
+        y += 70;
+        [
+          ["Startedge: where I write code", "3"],
+          ["Safaria Travels: where I help people travel", "4"],
+          ["Deshlink: where it all started", "5"],
+          ["My life so far", "6"],
+          ["Beyond work: skills and education", "7"],
+        ].forEach(([t, p]) => {
+          tx(d, t, 50, y, { s: 12, c: "#0B0D1A" });
+          tx(d, p, W - 80, y, { s: 12, c: "#FF6B2C", st: "bold" });
+          d.setDrawColor(200);
+          d.line(50, y + 8, W - 50, y + 8);
+          y += 30;
+        });
+        d.addPage();
+        fl(d, "#FF692E", 0, 0, W, 270);
+        serif("Startedge", 50, 120, 60, "#ffffff");
+        serif("Chapter one: Code", 50, 215, 44, "#ffffff", "italic");
+        y = tx(d, ME.se.role + "  |  " + ME.se.period, 50, 320, {
+          s: 11,
+          c: "#FF6B2C",
+          st: "bold",
+        });
+        y =
+          tx(d, ME.se.about, 50, y + 8, { s: 12, c: "#333", w: 460, lh: 1.6 }) +
+          16;
+        serif("What I do", 50, y + 10, 24, "#0B0D1A");
+        y += 34;
+        ME.se.pts.forEach((p) => {
+          y = tx(d, "-  " + p[1], 56, y, { s: 11, c: "#333", w: 440 }) + 4;
+        });
+        serif("Things I have shipped", 50, y + 24, 24, "#0B0D1A");
+        y += 48;
+        ME.se.pj.forEach((p) => {
+          tx(d, p[0], 56, y, { s: 11, st: "bold" });
+          y =
+            tx(d, p[1] + "  (" + p[2] + ")", 150, y, {
+              s: 10,
+              c: "#555",
+              w: 380,
+            }) + 3;
+        });
+        d.addPage();
+        fl(d, "#DCEEFF", 0, 0, W, 270);
+        serif("Safaria Travels", 50, 120, 52, "#0A2A5E");
+        serif("Chapter two: Journeys", 50, 215, 40, "#0A2A5E", "italic");
+        y = tx(d, ME.sf.role + "  |  " + ME.sf.period, 50, 320, {
+          s: 11,
+          c: "#1FA3FF",
+          st: "bold",
+        });
+        y =
+          tx(d, ME.sf.about, 50, y + 8, { s: 12, c: "#333", w: 460, lh: 1.6 }) +
+          16;
+        serif("From first call to approved visa", 50, y + 10, 24, "#0A2A5E");
+        y += 36;
+        ME.sf.steps.forEach((s, i) => {
+          d.setFillColor(...rgb("#1FA3FF"));
+          d.circle(62, y - 4, 9, "F");
+          tx(d, String(i + 1), 59, y, { s: 10, c: "#fff", st: "bold" });
+          tx(d, s[1], 82, y, { s: 11, st: "bold" });
+          y = tx(d, s[2], 200, y, { s: 10, c: "#555", w: 320 }) + 8;
+        });
+        serif("Destinations", 50, y + 20, 24, "#0A2A5E");
+        tx(d, ME.sf.dest.map((x) => x[0]).join("  |  "), 50, y + 44, {
+          s: 11,
+          c: "#333",
+          w: 480,
+        });
+        d.addPage();
+        fl(d, "#06201A", 0, 0, W, 270);
+        serif("deshlink", 50, 120, 60, "#3DDC97");
+        serif(
+          "Chapter three: Where it all started",
+          50,
+          215,
+          34,
+          "#ffffff",
+          "italic",
+        );
+        y = tx(d, ME.dl.role + "  |  " + ME.dl.period, 50, 320, {
+          s: 11,
+          c: "#1FB57A",
+          st: "bold",
+        });
+        y =
+          tx(d, ME.dl.about, 50, y + 8, { s: 12, c: "#333", w: 460, lh: 1.6 }) +
+          16;
+        serif("What my first year taught me", 50, y + 10, 24, "#06201A");
+        y += 40;
+        ME.dl.learn.forEach((p) => {
+          tx(d, p[1], 56, y, { s: 11, st: "bold" });
+          y = tx(d, p[2], 230, y, { s: 10, c: "#555", w: 300 }) + 10;
+        });
+        d.addPage();
+        fl(d, "#F6F5F1", 0, 0, W, H);
+        serif("My life so far", 50, 110, 46, "#0B0D1A");
+        y = 165;
+        ME.life.forEach(([wn, i, t, x, c]) => {
+          fl(d, c, 50, y - 9, 10, 10, 5);
+          tx(d, wn, 72, y, { s: 9.5, c: "#777", st: "bold", w: 90 });
+          tx(d, t, 170, y, { s: 12, st: "bold", c: "#0B0D1A" });
+          y = tx(d, x, 170, y + 15, { s: 10, c: "#555", w: 360 }) + 12;
+        });
+        d.addPage();
+        fl(d, "#0B0D1A", 0, 0, W, H);
+        serif("Beyond work", 50, 110, 46, "#ffffff");
+        y = 160;
+        ME.skills.forEach(([t, v]) => {
+          tx(d, t, 50, y, { s: 11, c: "#fff" });
+          fl(d, "#252a4a", 230, y - 8, 260, 7, 3);
+          fl(d, "#D4FF3A", 230, y - 8, (260 * v) / 100, 7, 3);
+          y += 28;
+        });
+        serif("Education", 50, y + 30, 26, "#D4FF3A");
+        y += 56;
+        ME.edu.forEach((e) => {
+          y =
+            tx(d, e[0] + ", " + e[1] + " (" + e[2] + ")", 50, y, {
+              s: 11,
+              c: "#cfd3ea",
+              w: 480,
+            }) + 6;
+        });
+        serif("Say hello", 50, y + 40, 26, "#D4FF3A");
+        tx(d, [ME.email, ME.phone, ME.loc].join("\n"), 50, y + 68, {
+          s: 12,
+          c: "#ffffff",
+        });
+      }
+      $$("[data-dl]").forEach((b) =>
+        b.addEventListener("click", async () => {
+          if (!window.jspdf) {
+            toast(
+              "The PDF tool is still loading. Please try again in a moment.",
+            );
+            return;
+          }
+          const isCv = b.dataset.dl === "cv",
+            d = new window.jspdf.jsPDF({ unit: "pt", format: "a4" });
+          try {
+            isCv ? cv(d) : mag(d);
+          } catch (e) {
+            console.error(e);
+            toast("Something went wrong while making the file.");
+            return;
+          }
+          await save(
+            isCv
+              ? "Zobaer-Zahad-Reza-CV.pdf"
+              : "Zobaer-Zahad-Reza-Magazine.pdf",
+            d.output("blob"),
+          );
+        }),
+      );
+    </script>
+  </body>
+</html>

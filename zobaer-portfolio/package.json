@@ -1,0 +1,11 @@
+{
+  "name": "zobaer-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "MERN stack portfolio. The client (React + Vite + Tailwind) is ready; the server (Express + MongoDB) comes next.",
+  "scripts": {
+    "client": "npm --prefix client run dev",
+    "build": "npm --prefix client run build",
+    "install:all": "npm --prefix client install"
+  }
+}
